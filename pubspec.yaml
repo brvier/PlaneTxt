@@ -9,6 +9,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
   cupertino_icons: ^1.0.2
   table_calendar: ^3.0.9
   flutter_markdown: ^0.7.7+1
@@ -35,6 +37,8 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  # The strings of lib/l10n/*.arb become AppLocalizations (see l10n.yaml).
+  generate: true
   # assets/ only feeds flutter_launcher_icons below: the app itself loads
   # none of it, so it is not bundled.
 

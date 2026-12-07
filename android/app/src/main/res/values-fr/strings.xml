@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_loading">Chargement…</string>
+    <string name="widget_no_content">Aucun contenu</string>
+    <string name="widget_no_content_today">Aucun contenu pour aujourd’hui</string>
+    <string name="widget_no_events_or_tasks">Aucun événement ni tâche pour aujourd’hui</string>
+    <string name="widget_events_title">📅 Événements</string>
+    <string name="widget_tasks_title">✓ Tâches</string>
+    <string name="widget_storage_not_configured">Dossier de stockage non configuré</string>
+    <string name="widget_exact_alarms_disabled">Alarmes exactes désactivées : autorisez-les pour PlaneTxt</string>
+    <string name="widget_error">⚠️ Erreur : %1$s</string>
+    <string name="widget_unknown_error">Erreur inconnue</string>
+</resources>

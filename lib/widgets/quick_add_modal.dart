@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:planetxt/l10n/l10n.dart';
 import 'package:planetxt/providers/theme_provider.dart';
 import 'package:planetxt/utils/daily_content_helper.dart';
 import 'package:planetxt/utils/text_direction.dart';
@@ -89,6 +90,7 @@ class _QuickAddModalState extends State<QuickAddModal> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Dialog(
       child: Container(
         constraints: const BoxConstraints(maxWidth: 400, maxHeight: 400),
@@ -107,11 +109,13 @@ class _QuickAddModalState extends State<QuickAddModal> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Quick Add',
+                        l10n.quickAddTitle,
                         style: Theme.of(context).textTheme.headlineSmall,
                       ),
                       Text(
-                        'Adding to ${DateFormat('MMM dd, yyyy').format(widget.selectedDate)}',
+                        l10n.quickAddAddingTo(
+                            DateFormat.yMMMd(l10n.dateLocale)
+                                .format(widget.selectedDate)),
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                               color:
                                   Theme.of(context).textTheme.bodySmall?.color,
@@ -137,29 +141,29 @@ class _QuickAddModalState extends State<QuickAddModal> {
                 segments: [
                   ButtonSegment<QuickAddType>(
                     value: QuickAddType.event,
-                    label: const Text('Event'),
+                    label: Text(l10n.quickAddEvent),
                     icon: widget.onAddNote == null
                         ? const Icon(Icons.event)
                         : null,
                   ),
                   ButtonSegment<QuickAddType>(
                     value: QuickAddType.todo,
-                    label: const Text('Todo'),
+                    label: Text(l10n.quickAddTodo),
                     icon: widget.onAddNote == null
                         ? const Icon(Icons.check_box_outlined)
                         : null,
                   ),
                   ButtonSegment<QuickAddType>(
                     value: QuickAddType.log,
-                    label: const Text('Log'),
+                    label: Text(l10n.quickAddLog),
                     icon: widget.onAddNote == null
                         ? const Icon(Icons.note)
                         : null,
                   ),
                   if (widget.onAddNote != null)
-                    const ButtonSegment<QuickAddType>(
+                    ButtonSegment<QuickAddType>(
                       value: QuickAddType.note,
-                      label: Text('Note'),
+                      label: Text(l10n.quickAddNote),
                     ),
                 ],
                 selected: {_selectedType},
@@ -179,9 +183,9 @@ class _QuickAddModalState extends State<QuickAddModal> {
               builder: (context, value, _) => TextField(
                 controller: _titleController,
                 textDirection: paragraphDirectionOf(value.text),
-                decoration: const InputDecoration(
-                  hintText: 'Enter title...',
-                  border: OutlineInputBorder(),
+                decoration: InputDecoration(
+                  hintText: l10n.quickAddTitleHint,
+                  border: const OutlineInputBorder(),
                 ),
                 autofocus: true,
               ),
@@ -208,10 +212,10 @@ class _QuickAddModalState extends State<QuickAddModal> {
                 onPressed: _addItem,
                 icon: const Icon(Icons.add),
                 label: Text(switch (_selectedType) {
-                  QuickAddType.event => 'Add Event',
-                  QuickAddType.todo => 'Add Todo',
-                  QuickAddType.log => 'Add Log',
-                  QuickAddType.note => 'Save Note',
+                  QuickAddType.event => l10n.quickAddAddEvent,
+                  QuickAddType.todo => l10n.quickAddAddTodo,
+                  QuickAddType.log => l10n.quickAddAddLog,
+                  QuickAddType.note => l10n.quickAddSaveNote,
                 }),
                 style: ElevatedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 16),
@@ -250,10 +254,12 @@ class _QuickAddModalState extends State<QuickAddModal> {
   }
 
   void _addItem() {
+    // Read before the dialog pops: its context goes with it.
+    final l10n = context.l10n;
     final title = _titleController.text.trim();
     if (title.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please enter a title')),
+        SnackBar(content: Text(l10n.quickAddTitleRequired)),
       );
       return;
     }
@@ -263,7 +269,7 @@ class _QuickAddModalState extends State<QuickAddModal> {
       widget.onAddNote!(title);
       Navigator.of(context).pop();
       ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Note saved')));
+          .showSnackBar(SnackBar(content: Text(l10n.quickAddNoteSaved)));
       return;
     } else if (_selectedType == QuickAddType.event) {
       final timeStr = _formatTime24Hour(_selectedTime);
@@ -280,10 +286,10 @@ class _QuickAddModalState extends State<QuickAddModal> {
     Navigator.of(context).pop();
 
     final label = switch (_selectedType) {
-      QuickAddType.event => 'Event added',
-      QuickAddType.todo => 'Todo added',
-      QuickAddType.log => 'Log added',
-      QuickAddType.note => 'Note saved',
+      QuickAddType.event => l10n.quickAddEventAdded,
+      QuickAddType.todo => l10n.quickAddTodoAdded,
+      QuickAddType.log => l10n.quickAddLogAdded,
+      QuickAddType.note => l10n.quickAddNoteSaved,
     };
 
     ScaffoldMessenger.of(context).showSnackBar(

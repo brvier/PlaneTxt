@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:planetxt/l10n/l10n.dart';
 import 'package:planetxt/providers/daily_file_provider.dart';
 import 'package:planetxt/providers/note_file_provider.dart';
 import 'package:planetxt/services/conflict_service.dart';
@@ -23,7 +24,7 @@ class ConflictScreen extends StatelessWidget {
       ..sort();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Sync conflicts')),
+      appBar: AppBar(title: Text(context.l10n.conflictTitle)),
       body: conflicts.isEmpty
           ? _buildEmpty(context)
           : ListView.separated(
@@ -57,7 +58,7 @@ class ConflictScreen extends StatelessWidget {
               Icon(Icons.check_circle_outline,
                   size: 48, color: Theme.of(context).colorScheme.primary),
               const SizedBox(height: 12),
-              const Text('No conflicting versions left.',
+              Text(context.l10n.conflictNoneLeft,
                   textAlign: TextAlign.center),
             ],
           ),
@@ -67,11 +68,7 @@ class ConflictScreen extends StatelessWidget {
   Widget _buildHeader(BuildContext context, int count) => Padding(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
         child: Text(
-          count == 1
-              ? 'One file changed in two places at once. Open it to compare '
-                  'both versions and keep what you need.'
-              : '$count files changed in two places at once. Open one to '
-                  'compare both versions and keep what you need.',
+          context.l10n.conflictHeader(count),
           style: Theme.of(context).textTheme.bodyMedium,
         ),
       );
@@ -109,7 +106,8 @@ class _ConflictDetailScreenState extends State<ConflictDetailScreen> {
           if (snapshot.hasError) {
             return Padding(
               padding: const EdgeInsets.all(24),
-              child: Text("This copy can't be read: ${snapshot.error}"),
+              child: Text(
+                  context.l10n.conflictUnreadable('${snapshot.error}')),
             );
           }
           final versions = snapshot.data;
@@ -147,27 +145,25 @@ class _ConflictDetailScreenState extends State<ConflictDetailScreen> {
 
   Widget _buildSummary(BuildContext context, ConflictVersions versions) {
     final textTheme = Theme.of(context).textTheme;
+    final l10n = context.l10n;
     final String explanation;
     if (versions.currentIsGone) {
-      explanation = 'The file this copy was made from is gone. Keep the copy '
-          'to put it back, or drop it.';
+      explanation = l10n.conflictCurrentGone;
     } else if (versions.versionsMatch) {
-      explanation = 'Both versions hold the same text, so the copy can be '
-          'dropped.';
+      explanation = l10n.conflictSameText;
     } else {
-      explanation = 'Lines only in the copy are marked +, lines only in the '
-          'current file are marked -.';
+      explanation = l10n.conflictDiffLegend;
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // A copy whose file is gone has no second side to tell apart, so it
         // gets no swatch either.
-        _buildSideLabel(context, 'Current file',
+        _buildSideLabel(context, l10n.conflictCurrentFile,
             versions.currentIsGone ? null : _SideColors.current),
         Text(versions.originalPath, style: textTheme.bodySmall),
         const SizedBox(height: 8),
-        _buildSideLabel(context, 'Copy', _SideColors.copy),
+        _buildSideLabel(context, l10n.conflictCopy, _SideColors.copy),
         Text(versions.copyPath, style: textTheme.bodySmall),
         const SizedBox(height: 12),
         Text(explanation, style: textTheme.bodyMedium),
@@ -201,12 +197,13 @@ class _ConflictDetailScreenState extends State<ConflictDetailScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (versions.current != null) ...[
-          _buildSideLabel(context, 'Current file', _SideColors.current),
+          _buildSideLabel(
+              context, context.l10n.conflictCurrentFile, _SideColors.current),
           const SizedBox(height: 4),
           _MonospaceBlock(text: versions.current!),
           const SizedBox(height: 16),
         ],
-        _buildSideLabel(context, 'Copy', _SideColors.copy),
+        _buildSideLabel(context, context.l10n.conflictCopy, _SideColors.copy),
         const SizedBox(height: 4),
         _MonospaceBlock(text: versions.copy),
       ],
@@ -217,6 +214,7 @@ class _ConflictDetailScreenState extends State<ConflictDetailScreen> {
   /// already have in the comparison above. Keeping both keeps no single side,
   /// and dropping a copy left without a file keeps nothing: those stay plain.
   Widget _buildActions(BuildContext context, ConflictVersions versions) {
+    final l10n = context.l10n;
     return Padding(
       padding: const EdgeInsets.all(12),
       child: Wrap(
@@ -228,14 +226,14 @@ class _ConflictDetailScreenState extends State<ConflictDetailScreen> {
             onPressed: _resolving
                 ? null
                 : () => _resolve(versions, ConflictChoice.keepBoth),
-            child: const Text('Keep both'),
+            child: Text(l10n.conflictKeepBoth),
           ),
           if (versions.currentIsGone)
             OutlinedButton(
               onPressed: _resolving
                   ? null
                   : () => _resolve(versions, ConflictChoice.keepCurrent),
-              child: const Text('Drop the copy'),
+              child: Text(l10n.conflictDropCopy),
             )
           else
             FilledButton(
@@ -243,14 +241,14 @@ class _ConflictDetailScreenState extends State<ConflictDetailScreen> {
                   ? null
                   : () => _resolve(versions, ConflictChoice.keepCurrent),
               style: _SideColors.current.buttonStyle(context),
-              child: const Text('Keep the current file'),
+              child: Text(l10n.conflictKeepCurrent),
             ),
           FilledButton(
             onPressed: _resolving
                 ? null
                 : () => _resolve(versions, ConflictChoice.keepCopy),
             style: _SideColors.copy.buttonStyle(context),
-            child: const Text('Keep the copy'),
+            child: Text(l10n.conflictKeepCopy),
           ),
         ],
       ),
@@ -262,6 +260,7 @@ class _ConflictDetailScreenState extends State<ConflictDetailScreen> {
     setState(() => _resolving = true);
     final messenger = ScaffoldMessenger.of(context);
     final navigator = Navigator.of(context);
+    final l10n = context.l10n;
     final daily = context.read<DailyFileProvider>();
     final notes = context.read<NoteFileProvider>();
     try {
@@ -274,9 +273,10 @@ class _ConflictDetailScreenState extends State<ConflictDetailScreen> {
       ]);
       messenger.showSnackBar(SnackBar(
         content: Text(switch (choice) {
-          ConflictChoice.keepCurrent => 'Copy deleted',
-          ConflictChoice.keepCopy => 'Copy kept as ${versions.originalPath}',
-          ConflictChoice.keepBoth => 'Copy kept as $kept',
+          ConflictChoice.keepCurrent => l10n.conflictCopyDeleted,
+          ConflictChoice.keepCopy =>
+            l10n.conflictCopyKeptAs(versions.originalPath),
+          ConflictChoice.keepBoth => l10n.conflictCopyKeptAs('$kept'),
         }),
       ));
       navigator.pop();
@@ -285,7 +285,7 @@ class _ConflictDetailScreenState extends State<ConflictDetailScreen> {
           error: e, stackTrace: stackTrace);
       if (mounted) setState(() => _resolving = false);
       messenger.showSnackBar(
-          SnackBar(content: Text("The conflict can't be resolved: $e")));
+          SnackBar(content: Text(l10n.conflictCannotResolve('$e'))));
     }
   }
 }

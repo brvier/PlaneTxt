@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:home_widget/home_widget.dart';
 import 'package:planetxt/constants/app_constants.dart';
+import 'package:planetxt/l10n/l10n.dart';
 import 'package:planetxt/models/daily_file.dart';
 import 'package:planetxt/models/note_file.dart';
 import 'package:planetxt/themes/app_themes.dart';
@@ -289,7 +290,7 @@ class WidgetService {
   /// Format daily content with markdown for widget display
   static String _formatDailyContentWithMarkdown(String content) {
     if (content.trim().isEmpty) {
-      return 'No content for today';
+      return deviceL10n.homeWidgetNoContentToday;
     }
 
     // Create structured widget content similar to daily view
@@ -305,7 +306,7 @@ class WidgetService {
 
     // Events section with icon and styling (similar to daily view)
     if (events.isNotEmpty) {
-      buffer.writeln('📅 Events');
+      buffer.writeln('📅 ${deviceL10n.homeWidgetEvents}');
       for (final event in events) {
         buffer.writeln('  $event');
       }
@@ -314,14 +315,14 @@ class WidgetService {
 
     // Tasks section with icon and styling (similar to daily view)
     if (tasks.isNotEmpty) {
-      buffer.writeln('✓ Tasks');
+      buffer.writeln('✓ ${deviceL10n.homeWidgetTasks}');
       for (final task in tasks) {
         buffer.writeln('  $task');
       }
     }
 
     if (buffer.isEmpty) {
-      return 'No events or tasks for today';
+      return deviceL10n.homeWidgetNoEventsOrTasks;
     }
 
     return buffer.toString();
@@ -330,7 +331,7 @@ class WidgetService {
   /// Format notes with markdown for widget display
   static String _formatNotesWithMarkdown(List<NoteFile> notes) {
     if (notes.isEmpty) {
-      return 'No recent notes';
+      return deviceL10n.homeWidgetNoRecentNotes;
     }
 
     final buffer = StringBuffer();
@@ -438,7 +439,7 @@ class WidgetService {
   /// Update widget to show empty state for a given date (no daily file exists)
   static Future<void> updateWidgetEmptyDay(String date) async {
     try {
-      const widgetContent = 'No events or tasks for today';
+      final widgetContent = deviceL10n.homeWidgetNoEventsOrTasks;
 
       final prefs = SharedPrefsService.instance;
       await prefs.setString(_dailyContentKey, widgetContent);

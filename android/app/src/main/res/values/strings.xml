@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts of the home screen widget; French in values-fr/strings.xml. -->
+<resources>
+    <string name="widget_loading">Loading...</string>
+    <string name="widget_no_content">No content</string>
+    <string name="widget_no_content_today">No content for today</string>
+    <string name="widget_no_events_or_tasks">No events or tasks for today</string>
+    <string name="widget_events_title">📅 Events</string>
+    <string name="widget_tasks_title">✓ Tasks</string>
+    <string name="widget_storage_not_configured">Storage path not configured</string>
+    <string name="widget_exact_alarms_disabled">Exact alarms disabled - please allow PlaneTxt</string>
+    <string name="widget_error">⚠️ Error: %1$s</string>
+    <string name="widget_unknown_error">Unknown error</string>
+</resources>

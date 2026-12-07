@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:planetxt/l10n/l10n.dart';
 import 'package:planetxt/utils/logger.dart';
 import 'package:planetxt/widgets/auto_direction.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -85,6 +86,7 @@ class InlineMarkdown extends StatelessWidget {
   Future<void> _openLink(BuildContext context, String? href) async {
     if (href == null || href.isEmpty) return;
     final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n;
     try {
       final uri = Uri.parse(href);
       if (await launchUrl(uri, mode: LaunchMode.externalApplication)) return;
@@ -92,6 +94,7 @@ class InlineMarkdown extends StatelessWidget {
     } catch (e) {
       Log.e('❌ InlineMarkdown: Could not open $href', error: e);
     }
-    messenger.showSnackBar(SnackBar(content: Text('Could not open $href')));
+    messenger
+        .showSnackBar(SnackBar(content: Text(l10n.markdownOpenFailed(href))));
   }
 }

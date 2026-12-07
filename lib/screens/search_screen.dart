@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:planetxt/l10n/l10n.dart';
 import 'package:planetxt/providers/daily_file_provider.dart';
 import 'package:planetxt/providers/note_file_provider.dart';
 import 'package:planetxt/screens/notes_view.dart';
@@ -32,8 +33,8 @@ class _SearchScreenState extends State<SearchScreen> {
       appBar: AppBar(
         title: TextField(
           autofocus: true,
-          decoration: const InputDecoration(
-            hintText: 'Search days and notes',
+          decoration: InputDecoration(
+            hintText: context.l10n.searchHint,
             border: InputBorder.none,
           ),
           onChanged: (value) => setState(() => _query = value),
@@ -42,7 +43,9 @@ class _SearchScreenState extends State<SearchScreen> {
       body: hits.isEmpty
           ? Center(
               child: Text(
-                _query.trim().length < 2 ? 'Type to search' : 'No results',
+                _query.trim().length < 2
+                    ? context.l10n.searchPrompt
+                    : context.l10n.searchNoResults,
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
             )
@@ -70,10 +73,11 @@ class _HitTile extends StatelessWidget {
     return ListTile(
       leading: Icon(date != null ? Icons.today : Icons.note_outlined),
       title: Text(date != null
-          ? DateFormat('EEE d MMM yyyy').format(DateTime(
-              int.parse(date.substring(0, 4)),
-              int.parse(date.substring(4, 6)),
-              int.parse(date.substring(6, 8))))
+          ? DateFormat('EEE d MMM yyyy', context.l10n.dateLocale).format(
+              DateTime(
+                  int.parse(date.substring(0, 4)),
+                  int.parse(date.substring(4, 6)),
+                  int.parse(date.substring(6, 8))))
           : note!.displayName),
       subtitle: subtitle.isEmpty
           ? null

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
+import 'package:planetxt/l10n/l10n.dart';
 import 'package:planetxt/models/calendar_event.dart';
 import 'package:planetxt/models/note_file.dart';
 import 'package:planetxt/providers/daily_file_provider.dart';
@@ -66,9 +67,9 @@ class IntentHandlerService {
             Log.w('⚠️  IntentHandlerService: File content is empty or null');
             if (!context.mounted) return null;
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                  content: Text('File is empty or could not be read'),
-                  duration: Duration(seconds: 2)),
+              SnackBar(
+                  content: Text(context.l10n.icsFileEmpty),
+                  duration: const Duration(seconds: 2)),
             );
             return null;
           }
@@ -78,7 +79,7 @@ class IntentHandlerService {
           if (!context.mounted) return null;
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-                content: Text('Error reading file: ${e.toString()}'),
+                content: Text(context.l10n.icsReadError('$e')),
                 duration: Duration(seconds: 2)),
           );
           return null;
@@ -97,6 +98,7 @@ class IntentHandlerService {
   /// Returns the date that should be selected after adding events, or null if no events were added
   static Future<String?> _handleIcsContent(
       BuildContext context, String icsContent) async {
+    final l10n = context.l10n;
     try {
       Log.i(
           '📅 IntentHandlerService: Received ICS content (${icsContent.length} characters)');
@@ -109,10 +111,9 @@ class IntentHandlerService {
       if (!isValid) {
         Log.w('⚠️  IntentHandlerService: Invalid ICS content format');
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-              content: Text('This is not a calendar file (.ics): nothing '
-                  'was imported'),
-              duration: Duration(seconds: 3)),
+          SnackBar(
+              content: Text(l10n.icsNotACalendar),
+              duration: const Duration(seconds: 3)),
         );
         return null;
       }
@@ -128,9 +129,9 @@ class IntentHandlerService {
         Log.w('⚠️  IntentHandlerService: No events found in ICS content');
         Log.d('📅 IntentHandlerService: Full content:\n$icsContent');
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-              content: Text('No events found in calendar file'),
-              duration: Duration(seconds: 2)),
+          SnackBar(
+              content: Text(l10n.icsNoEvents),
+              duration: const Duration(seconds: 2)),
         );
         return null;
       }
@@ -141,7 +142,7 @@ class IntentHandlerService {
       Log.e('❌ IntentHandlerService: Error processing ICS content', error: e);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-            content: Text('Error processing calendar: ${e.toString()}'),
+            content: Text(l10n.icsProcessError('$e')),
             duration: Duration(seconds: 2)),
       );
       return null;
@@ -158,6 +159,7 @@ class IntentHandlerService {
     final noteFileProvider = context.read<NoteFileProvider>();
     final themeProvider = context.read<ThemeProvider>();
     final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n;
     final today = DateTime.now();
     final date = DateFormat('yyyyMMdd').format(today);
     Future<void>? saving;
@@ -188,7 +190,7 @@ class IntentHandlerService {
     } catch (e) {
       Log.e('❌ IntentHandlerService: Error adding shared text', error: e);
       messenger.showSnackBar(SnackBar(
-        content: Text('Could not save: $e'),
+        content: Text(l10n.shareSaveError('$e')),
         duration: const Duration(seconds: 4),
       ));
       return null;
@@ -222,12 +224,13 @@ class IntentHandlerService {
       context: context,
       barrierDismissible: false,
       builder: (BuildContext context) {
+        final l10n = context.l10n;
         return AlertDialog(
-          title: const Text('Add Calendar Events'),
+          title: Text(l10n.icsAddTitle),
           content: SingleChildScrollView(
             child: ListBody(
               children: [
-                Text('Found ${events.length} event(s) to add:'),
+                Text(l10n.icsFoundEvents(events.length)),
                 const SizedBox(height: 16),
                 ...events.map((event) => _buildEventPreview(event)),
               ],
@@ -235,11 +238,11 @@ class IntentHandlerService {
           ),
           actions: <Widget>[
             TextButton(
-              child: const Text('Cancel'),
+              child: Text(l10n.commonCancel),
               onPressed: () => Navigator.of(context).pop(false),
             ),
             TextButton(
-              child: const Text('Add Events'),
+              child: Text(l10n.icsAddButton),
               onPressed: () => Navigator.of(context).pop(true),
             ),
           ],
@@ -302,6 +305,7 @@ class IntentHandlerService {
         Provider.of<DailyFileProvider>(context, listen: false);
     final themeProvider = Provider.of<ThemeProvider>(context, listen: false);
     final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n;
     try {
       Log.i(
           '📅 IntentHandlerService: Starting to add ${events.length} events to daily files');
@@ -339,10 +343,10 @@ class IntentHandlerService {
         ..showSnackBar(
           SnackBar(
             content: Text(added == 0
-                ? 'These events are already in PlaneTxt'
+                ? l10n.icsAlreadyThere
                 : skipped == 0
-                    ? 'Added $added event(s)'
-                    : 'Added $added event(s), $skipped already there'),
+                    ? l10n.icsAdded(added)
+                    : l10n.icsAddedSomeSkipped(added, skipped)),
             duration: const Duration(seconds: 2),
           ),
         );
@@ -352,7 +356,7 @@ class IntentHandlerService {
           error: e);
       messenger.showSnackBar(
         SnackBar(
-            content: Text('Error adding events: ${e.toString()}'),
+            content: Text(l10n.icsAddError('$e')),
             duration: const Duration(seconds: 4)),
       );
       return false;

@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:planetxt/l10n/l10n.dart';
 import 'package:planetxt/utils/exceptions.dart';
 import 'package:planetxt/utils/logger.dart';
 
@@ -53,7 +54,8 @@ class ErrorHandler {
   }) {
     _logger.exception(exception);
 
-    final message = customMessage ?? _getUserFriendlyMessage(exception);
+    final message =
+        customMessage ?? _getUserFriendlyMessage(exception, context.l10n);
 
     // Show error dialog or snackbar based on severity
     if (exception is InitializationException) {
@@ -64,28 +66,30 @@ class ErrorHandler {
   }
 
   /// Get user-friendly message for exceptions
-  static String _getUserFriendlyMessage(PlaneTxtException exception) {
-    switch (exception.runtimeType) {
+  static String _getUserFriendlyMessage(
+      PlaneTxtException exception, AppLocalizations l10n) {
+    // On the exception itself: its runtimeType, a Type, matched none.
+    switch (exception) {
       case InitializationException _:
-        return 'Failed to initialize the application. Please restart app.';
+        return l10n.errorInitFailed;
       case FileOperationException _:
-        return 'Failed to perform file operation. Please check your storage permissions.';
+        return l10n.errorFileOperation;
       case DirectoryException _:
-        return 'Failed to access directory. Please check your storage permissions.';
+        return l10n.errorDirectory;
       case PermissionException _:
-        return 'Permission denied. Please grant necessary permissions.';
+        return l10n.errorPermissionDenied;
       case ParseException _:
-        return 'Failed to parse content. The file format may be invalid.';
+        return l10n.errorParse;
       case ValidationException _:
-        return 'Invalid input. Please check your data and try again.';
+        return l10n.errorValidation;
       case NetworkException _:
-        return 'Network error. Please check your internet connection.';
+        return l10n.errorNetwork;
       case WidgetException _:
-        return 'Widget operation failed. Please try again.';
+        return l10n.errorWidget;
       case NotificationException _:
-        return 'Failed to send notification. Please check your notification settings.';
+        return l10n.errorNotification;
       default:
-        return 'An error occurred. Please try again.';
+        return l10n.errorGeneric;
     }
   }
 
@@ -99,7 +103,7 @@ class ErrorHandler {
       context: context,
       barrierDismissible: false,
       builder: (context) => AlertDialog(
-        title: const Text('Error'),
+        title: Text(context.l10n.commonError),
         content: Text(message),
         actions: [
           if (onRetry != null)
@@ -108,11 +112,11 @@ class ErrorHandler {
                 Navigator.of(context).pop();
                 onRetry();
               },
-              child: const Text('Retry'),
+              child: Text(context.l10n.commonRetry),
             ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('OK'),
+            child: Text(context.l10n.commonOk),
           ),
         ],
       ),
@@ -127,7 +131,7 @@ class ErrorHandler {
         backgroundColor: Colors.red,
         duration: const Duration(seconds: 5),
         action: SnackBarAction(
-          label: 'Dismiss',
+          label: context.l10n.commonDismiss,
           onPressed: () {
             ScaffoldMessenger.of(context).hideCurrentSnackBar();
           },
@@ -162,6 +166,8 @@ class CustomErrorWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    // May replace a widget above the app's localizations.
+    final l10n = AppLocalizations.of(context) ?? deviceL10n;
 
     return Material(
       color: theme.colorScheme.errorContainer,
@@ -177,7 +183,7 @@ class CustomErrorWidget extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Text(
-              'Oops! Something went wrong',
+              l10n.errorScreenTitle,
               style: theme.textTheme.headlineSmall?.copyWith(
                 color: theme.colorScheme.error,
               ),
@@ -185,7 +191,7 @@ class CustomErrorWidget extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              _getErrorMessage(),
+              _getErrorMessage(l10n),
               style: theme.textTheme.bodyMedium,
               textAlign: TextAlign.center,
             ),
@@ -209,7 +215,7 @@ class CustomErrorWidget extends StatelessWidget {
               const SizedBox(height: 16),
               ElevatedButton(
                 onPressed: onRetry,
-                child: const Text('Retry'),
+                child: Text(l10n.commonRetry),
               ),
             ],
           ],
@@ -218,14 +224,14 @@ class CustomErrorWidget extends StatelessWidget {
     );
   }
 
-  String _getErrorMessage() {
+  String _getErrorMessage(AppLocalizations l10n) {
     final exception = errorDetails.exception;
 
     if (exception is PlaneTxtException) {
-      return ErrorHandler._getUserFriendlyMessage(exception);
+      return ErrorHandler._getUserFriendlyMessage(exception, l10n);
     }
 
-    return 'An unexpected error occurred. Please restart the app.';
+    return l10n.errorUnexpected;
   }
 }
 

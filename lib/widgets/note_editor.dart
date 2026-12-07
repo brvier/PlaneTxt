@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:planetxt/l10n/l10n.dart';
 import 'package:planetxt/models/note_file.dart';
 import 'package:planetxt/widgets/markdown_editor.dart';
 
@@ -32,16 +33,13 @@ class NoteEditorState extends State<NoteEditor> {
       onAutoSave: widget.onAutoSave,
       onSaveCopy: widget.onSaveCopy,
       title: widget.note.displayName,
-      hintText:
-          'Write your note here...\n\nYou can use Markdown syntax:\n'
-          '# Header\n**bold** *italic*\n- bullet list\n1. numbered list\n'
-          '- [ ] todo item',
+      hintText: context.l10n.editorNoteHint,
       mode: EditorMode.fullscreen,
       showHeaderButton: true,
       showCodeButton: true,
       showToggleTodo: true, // Same as fullscreen daily editor
       showSaveButton: true,
-      saveSuccessMessage: 'Note saved',
+      saveSuccessMessage: context.l10n.editorNoteSaved,
     );
   }
 }

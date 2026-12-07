@@ -1,0 +1,6 @@
+# Translations: lib/l10n/app_<language>.arb, English being the reference.
+# `flutter pub get` turns them into lib/l10n/app_localizations*.dart.
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations

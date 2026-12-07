@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:planetxt/constants/app_constants.dart';
+import 'package:planetxt/l10n/l10n.dart';
 import 'package:planetxt/providers/directory_provider.dart';
 import 'package:planetxt/providers/theme_provider.dart';
 import 'package:planetxt/screens/preferences/debug_section.dart';
@@ -29,23 +30,25 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
     setState(() => _showDebugTools = !_showDebugTools);
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(_showDebugTools
-          ? 'Debug tools shown at the bottom'
-          : 'Debug tools hidden'),
+          ? context.l10n.prefsDebugToolsShown
+          : context.l10n.prefsDebugToolsHidden),
     ));
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       body: ListView(
         children: [
-          _buildSection(context, title: 'Appearance', children: [
+          _buildSection(context, title: l10n.prefsSectionAppearance, children: [
             Consumer<ThemeProvider>(
               builder: (context, themeProvider, child) {
                 return ListTile(
                   leading: const Icon(Icons.brightness_6),
-                  title: const Text('Theme Mode'),
-                  subtitle: Text(_getThemeModeText(themeProvider.themeMode)),
+                  title: Text(l10n.themeModeTitle),
+                  subtitle:
+                      Text(_getThemeModeText(l10n, themeProvider.themeMode)),
                   trailing: const Icon(Icons.arrow_forward_ios),
                   onTap: () => _showThemeDialog(context, themeProvider),
                 );
@@ -58,8 +61,8 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
                 builder: (context, themeProvider, child) {
                   return SwitchListTile(
                     secondary: const Icon(Icons.widgets),
-                    title: const Text('Widget Dark Theme'),
-                    subtitle: const Text('Use dark theme for home screen widget'),
+                    title: Text(l10n.prefsWidgetDarkTheme),
+                    subtitle: Text(l10n.prefsWidgetDarkThemeSubtitle),
                     value: themeProvider.widgetDarkTheme,
                     onChanged: (value) => themeProvider.setWidgetTheme(value),
                   );
@@ -70,9 +73,9 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
                 builder: (context, themeProvider, child) {
                   return ListTile(
                     leading: const Icon(Icons.opacity),
-                    title: const Text('Widget Transparency'),
-                    subtitle: Text(
-                        '${(themeProvider.widgetTransparency * 100).round()}% opaque'),
+                    title: Text(l10n.prefsWidgetTransparency),
+                    subtitle: Text(l10n.prefsWidgetOpacity(
+                        (themeProvider.widgetTransparency * 100).round())),
                     trailing: SizedBox(
                       width: 200,
                       child: Slider(
@@ -80,8 +83,8 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
                         min: 0.1,
                         max: 1.0,
                         divisions: 9,
-                        label:
-                            '${(themeProvider.widgetTransparency * 100).round()}%',
+                        label: l10n.prefsPercent(
+                            (themeProvider.widgetTransparency * 100).round()),
                         onChanged: (value) =>
                             themeProvider.setWidgetTransparency(value),
                       ),
@@ -95,7 +98,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
                   final size = themeProvider.widgetTextSize;
                   return ListTile(
                     leading: const Icon(Icons.format_size),
-                    title: const Text('Widget Text Size'),
+                    title: Text(l10n.prefsWidgetTextSize),
                     subtitle: Text('${size.round()} sp'),
                     trailing: SizedBox(
                       width: 200,
@@ -115,27 +118,27 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
 
           const Divider(),
 
-          _buildSection(context, title: 'Reminders', children: [
+          _buildSection(context, title: l10n.prefsSectionReminders, children: [
             const RemindersTile(),
           ]),
 
           const Divider(),
 
-          _buildSection(context, title: 'Storage', children: [
+          _buildSection(context, title: l10n.prefsSectionStorage, children: [
             const StorageSection(),
           ]),
 
           const Divider(),
 
-          _buildSection(context, title: 'Daily Files', children: [
+          _buildSection(context, title: l10n.prefsSectionDailyFiles, children: [
             Consumer<ThemeProvider>(
               builder: (context, themeProvider, child) {
                 return ListTile(
                   leading: const Icon(Icons.description),
-                  title: const Text('Daily File Template'),
+                  title: Text(l10n.prefsDailyTemplateTitle),
                   subtitle: Text(themeProvider.dailyTemplate.isEmpty
-                      ? 'No template set'
-                      : 'Template configured'),
+                      ? l10n.prefsDailyTemplateNone
+                      : l10n.prefsDailyTemplateSet),
                   trailing: const Icon(Icons.arrow_forward_ios),
                   onTap: () => _showTemplateDialog(context, themeProvider),
                 );
@@ -145,7 +148,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
               builder: (context, themeProvider, child) {
                 return ListTile(
                   leading: const Icon(Icons.drive_file_rename_outline),
-                  title: const Text('Daily File Name'),
+                  title: Text(l10n.prefsDailyFileNameTitle),
                   subtitle: Text(DailyFileNaming.current.fileName(_today())),
                   trailing: const Icon(Icons.arrow_forward_ios),
                   onTap: () => _showFileNameDialog(context, themeProvider),
@@ -156,52 +159,46 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
 
           const Divider(),
 
-          _buildSection(context, title: 'Header Preferences', children: [
+          _buildSection(context, title: l10n.prefsSectionHeaders, children: [
             Consumer<ThemeProvider>(
               builder: (context, tp, _) => HeaderPatternTile(
                 icon: Icons.checklist,
-                title: 'Todo Header Pattern',
+                title: l10n.headersTodoTitle,
                 regex: tp.todoHeaderRegex,
                 onTap: () => showHeaderRegexDialog(context, tp,
-                    title: 'Todo Header Pattern',
+                    title: l10n.headersTodoTitle,
                     currentRegex: tp.todoHeaderRegex,
-                    description:
-                        'Set a regex pattern to match the header where todos should be inserted.',
+                    description: l10n.headersTodoDescription,
                     example: r'^#{1,2}\s+.*(Todos?|Tasks?)',
-                    exampleDescription:
-                        'Matches "# Todos", "## Tasks", "# ✅ Todos", etc.',
+                    exampleDescription: l10n.headersTodoExample,
                     onSave: tp.setTodoHeaderRegex),
               ),
             ),
             Consumer<ThemeProvider>(
               builder: (context, tp, _) => HeaderPatternTile(
                 icon: Icons.event,
-                title: 'Event Header Pattern',
+                title: l10n.headersEventTitle,
                 regex: tp.eventHeaderRegex,
                 onTap: () => showHeaderRegexDialog(context, tp,
-                    title: 'Event Header Pattern',
+                    title: l10n.headersEventTitle,
                     currentRegex: tp.eventHeaderRegex,
-                    description:
-                        'Set a regex pattern to match the header where events should be inserted.',
+                    description: l10n.headersEventDescription,
                     example: r'^#{1,2}\s+.*Events?',
-                    exampleDescription:
-                        'Matches "# Events", "## Events", "# 📅 Events", etc.',
+                    exampleDescription: l10n.headersEventExample,
                     onSave: tp.setEventHeaderRegex),
               ),
             ),
             Consumer<ThemeProvider>(
               builder: (context, tp, _) => HeaderPatternTile(
                 icon: Icons.edit_note,
-                title: 'Log Header Pattern',
+                title: l10n.headersLogTitle,
                 regex: tp.logHeaderRegex,
                 onTap: () => showHeaderRegexDialog(context, tp,
-                    title: 'Log Header Pattern',
+                    title: l10n.headersLogTitle,
                     currentRegex: tp.logHeaderRegex,
-                    description:
-                        'Set a regex pattern to match the header where log entries should be inserted.',
+                    description: l10n.headersLogDescription,
                     example: r'^#{1,2}\s+.*(Journal|Logs?)',
-                    exampleDescription:
-                        'Matches "# Logs", "## Journal", "# 📝 Logs", etc.',
+                    exampleDescription: l10n.headersLogExample,
                     onSave: tp.setLogHeaderRegex),
               ),
             ),
@@ -210,24 +207,25 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
           const Divider(),
 
           if (Platform.isAndroid) ...[
-            _buildSection(context, title: 'Widget Health', children: [
-              const WidgetHealthTile(),
-            ]),
+            _buildSection(context,
+                title: l10n.prefsSectionWidgetHealth,
+                children: const [WidgetHealthTile()]),
             const Divider(),
           ],
 
-          _buildSection(context, title: 'About', children: [
+          _buildSection(context, title: l10n.prefsSectionAbout, children: [
             FutureBuilder<PackageInfo>(
               future: PackageInfo.fromPlatform(),
               builder: (context, snapshot) {
-                final version = snapshot.data?.version ?? 'Unknown';
+                final version =
+                    snapshot.data?.version ?? l10n.prefsVersionUnknown;
                 final buildNumber = snapshot.data?.buildNumber ?? '';
                 final versionString = buildNumber.isNotEmpty
                     ? '$version+$buildNumber'
                     : version;
                 return ListTile(
                   leading: const Icon(Icons.info),
-                  title: const Text('Version'),
+                  title: Text(l10n.prefsVersion),
                   subtitle: Text(versionString),
                   onLongPress: _toggleDebugTools,
                 );
@@ -235,9 +233,8 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
             ),
             ListTile(
               leading: const Icon(Icons.description),
-              title: const Text('About PlaneTxt'),
-              subtitle: const Text(
-                  'A future proof opinionated software to manage your life in plaintext'),
+              title: Text(l10n.prefsAboutTitle),
+              subtitle: Text(l10n.prefsAboutSubtitle),
               onTap: () => _showAboutDialog(context),
             ),
           ]),
@@ -298,22 +295,23 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
     );
   }
 
-  String _getThemeModeText(ThemeMode mode) {
+  String _getThemeModeText(AppLocalizations l10n, ThemeMode mode) {
     switch (mode) {
       case ThemeMode.system:
-        return 'System';
+        return l10n.themeModeSystem;
       case ThemeMode.light:
-        return 'Light';
+        return l10n.themeModeLight;
       case ThemeMode.dark:
-        return 'Dark';
+        return l10n.themeModeDark;
     }
   }
 
   void _showThemeDialog(BuildContext context, ThemeProvider themeProvider) {
+    final l10n = context.l10n;
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Choose Theme'),
+        title: Text(l10n.themeModeDialogTitle),
         content: RadioGroup<ThemeMode>(
           groupValue: themeProvider.themeMode,
           onChanged: (value) {
@@ -325,9 +323,18 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               for (final entry in {
-                ThemeMode.system: ('System', 'Follow system setting'),
-                ThemeMode.light: ('Light', 'Always use light theme'),
-                ThemeMode.dark: ('Dark', 'Always use dark theme'),
+                ThemeMode.system: (
+                  l10n.themeModeSystem,
+                  l10n.themeModeSystemDescription
+                ),
+                ThemeMode.light: (
+                  l10n.themeModeLight,
+                  l10n.themeModeLightDescription
+                ),
+                ThemeMode.dark: (
+                  l10n.themeModeDark,
+                  l10n.themeModeDarkDescription
+                ),
               }.entries)
                 ListTile(
                   title: Text(entry.value.$1),
@@ -347,19 +354,20 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
 
   void _showTemplateDialog(BuildContext context, ThemeProvider themeProvider) {
     final controller = TextEditingController(text: themeProvider.dailyTemplate);
+    final l10n = context.l10n;
 
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Daily File Template'),
+        title: Text(l10n.prefsDailyTemplateTitle),
         content: SizedBox(
           width: double.maxFinite,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text(
-                'Set a template that will be used when creating new daily files. You can use Markdown syntax.',
-                style: TextStyle(fontSize: 14),
+              Text(
+                l10n.prefsDailyTemplateDescription,
+                style: const TextStyle(fontSize: 14),
               ),
               const SizedBox(height: 16),
               TextField(
@@ -378,14 +386,14 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Cancel'),
+            child: Text(l10n.commonCancel),
           ),
           TextButton(
             onPressed: () {
               themeProvider.setDailyTemplate(controller.text);
               Navigator.of(context).pop();
             },
-            child: const Text('Save'),
+            child: Text(l10n.commonSave),
           ),
         ],
       ),
@@ -407,6 +415,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
         buildNumber.isNotEmpty ? '$version+$buildNumber' : version;
 
     if (!context.mounted) return;
+    final l10n = context.l10n;
 
     showAboutDialog(
       context: context,
@@ -414,13 +423,9 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
       applicationVersion: versionString,
       applicationIcon: const Icon(Icons.calendar_today, size: 48),
       children: [
-        const Text(
-          'A future proof opinionated software written with Flutter to manage your life in plaintext: todo, agenda, journal and notes.',
-        ),
+        Text(l10n.prefsAboutDescription),
         const SizedBox(height: 16),
-        const Text(
-          'By using a more structured yet flexible approach with dailies Markdown files instead of a calendar.txt and todo.txt, PlaneTxt provides a more efficient, scalable, and user-friendly experience.',
-        ),
+        Text(l10n.prefsAboutApproach),
       ],
     );
   }
@@ -457,41 +462,42 @@ class _DailyFileNameDialogState extends State<_DailyFileNameDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final template = _controller.text;
-    final error = DailyFileNaming.validate(template);
+    final error = DailyFileNaming.validate(template, l10n: l10n);
     final preview = DailyFileNaming.nameFrom(template, _today());
 
     return AlertDialog(
-      title: const Text('Daily File Name'),
+      title: Text(l10n.prefsDailyFileNameTitle),
       content: SizedBox(
         width: double.maxFinite,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'Name the file of each day. Use YYYY for the year, MM for the '
-              'month and DD for the day; anything else is kept as written.',
-              style: TextStyle(fontSize: 14),
+            Text(
+              l10n.prefsDailyFileNameDescription,
+              style: const TextStyle(fontSize: 14),
             ),
             const SizedBox(height: 16),
             TextField(
               controller: _controller,
               autocorrect: false,
               decoration: InputDecoration(
-                labelText: 'Name Template',
+                labelText: l10n.prefsDailyFileNameLabel,
                 hintText: AppConstants.defaultDailyFileNameTemplate,
                 border: const OutlineInputBorder(),
                 errorText: error,
-                helperText: preview == null ? null : 'Today: $preview',
+                helperText: preview == null
+                    ? null
+                    : l10n.prefsDailyFileNameToday(preview),
               ),
               style: const TextStyle(fontFamily: 'monospace', fontSize: 12),
               onChanged: (_) => setState(() {}),
             ),
             const SizedBox(height: 12),
             Text(
-              'The days that already have a file keep it: only the days '
-              'written from now on take the new name.',
+              l10n.prefsDailyFileNameNote,
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ],
@@ -500,7 +506,7 @@ class _DailyFileNameDialogState extends State<_DailyFileNameDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
+          child: Text(l10n.commonCancel),
         ),
         TextButton(
           onPressed: error != null
@@ -509,7 +515,7 @@ class _DailyFileNameDialogState extends State<_DailyFileNameDialog> {
                   widget.themeProvider.setDailyFileNameTemplate(template);
                   Navigator.of(context).pop();
                 },
-          child: const Text('Save'),
+          child: Text(l10n.commonSave),
         ),
       ],
     );

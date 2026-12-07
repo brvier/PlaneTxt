@@ -1,5 +1,6 @@
 package fr.rvier.planetxt
 
+import android.content.Context
 import android.util.Log
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -75,14 +76,15 @@ object MarkdownParser {
     }
     
     /**
-     * Format widget content with structured layout
+     * Format widget content with structured layout, titles in the
+     * language of [context]
      */
-    fun formatWidgetContent(events: List<String>, todos: List<String>): String {
+    fun formatWidgetContent(context: Context, events: List<String>, todos: List<String>): String {
         val buffer = StringBuilder()
         
         // Events section with icon and styling
         if (events.isNotEmpty()) {
-            buffer.appendLine("📅 Events")
+            buffer.appendLine(context.getString(R.string.widget_events_title))
             for (event in events) {
                 buffer.appendLine("  ◦ $event")
             }
@@ -91,7 +93,7 @@ object MarkdownParser {
         
         // Tasks section with icon and styling
         if (todos.isNotEmpty()) {
-            buffer.appendLine("✓ Tasks")
+            buffer.appendLine(context.getString(R.string.widget_tasks_title))
             for (task in todos) {
                 buffer.appendLine("  $task")
             }
@@ -99,7 +101,7 @@ object MarkdownParser {
         
         val result = if (buffer.isEmpty()) {
             Log.d(TAG, "No events or tasks found")
-            "No events or tasks for today"
+            context.getString(R.string.widget_no_events_or_tasks)
         } else {
             buffer.toString().trimEnd()
         }

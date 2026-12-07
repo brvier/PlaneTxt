@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:planetxt/l10n/l10n.dart';
 import 'package:planetxt/models/expected_content.dart';
 import 'package:planetxt/utils/exceptions.dart';
 import 'package:planetxt/utils/logger.dart';
@@ -208,7 +209,9 @@ class MarkdownEditorState extends State<MarkdownEditor>
         if (isAutoSave) _autoSaveErrorShown = true;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('${isAutoSave ? 'Autosave' : 'Save'} failed: $e'),
+            content: Text(isAutoSave
+                ? context.l10n.editorAutosaveFailed(e.toString())
+                : context.l10n.editorSaveFailed(e.toString())),
             backgroundColor: Theme.of(context).colorScheme.error,
           ),
         );
@@ -255,7 +258,7 @@ class MarkdownEditorState extends State<MarkdownEditor>
           Log.e('❌ MarkdownEditor: Could not save conflict copy', error: e);
           if (mounted) {
             ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-              content: Text('Could not save your version: $e'),
+              content: Text(context.l10n.editorSaveCopyFailed(e.toString())),
               backgroundColor: Theme.of(context).colorScheme.error,
             ));
           }
@@ -302,6 +305,7 @@ class MarkdownEditorState extends State<MarkdownEditor>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final editorContent = Column(
       children: [
         // Toolbar
@@ -316,59 +320,59 @@ class MarkdownEditorState extends State<MarkdownEditor>
               IconButton(
                 onPressed: () => _insertText('**', '**'),
                 icon: const Icon(Icons.format_bold),
-                tooltip: 'Bold',
+                tooltip: l10n.editorBold,
               ),
               IconButton(
                 onPressed: () => _insertText('*', '*'),
                 icon: const Icon(Icons.format_italic),
-                tooltip: 'Italic',
+                tooltip: l10n.editorItalic,
               ),
               if (widget.showHeaderButton)
                 IconButton(
                   onPressed: () => _insertLinePrefix('# '),
                   icon: const Icon(Icons.title),
-                  tooltip: 'Header',
+                  tooltip: l10n.editorHeader,
                 ),
               IconButton(
                 onPressed: () => _insertLinePrefix('- '),
                 icon: const Icon(Icons.format_list_bulleted),
-                tooltip: 'Bullet List',
+                tooltip: l10n.editorBulletList,
               ),
               IconButton(
                 onPressed: () => _insertLinePrefix('1. '),
                 icon: const Icon(Icons.format_list_numbered),
-                tooltip: 'Numbered List',
+                tooltip: l10n.editorNumberedList,
               ),
               if (widget.showToggleTodo)
                 IconButton(
                   onPressed: _toggleTodo,
                   icon: const Icon(Icons.check_box),
-                  tooltip: 'Toggle Todo',
+                  tooltip: l10n.editorToggleTodo,
                 )
               else
                 IconButton(
                   onPressed: () => _insertLinePrefix('- [ ] '),
                   icon: const Icon(Icons.check_box_outline_blank),
-                  tooltip: 'Todo Item',
+                  tooltip: l10n.editorTodoItem,
                 ),
               IconButton(
                 onPressed: _showDateTimeDialog,
                 icon: const Icon(Icons.access_time),
-                tooltip: 'Insert Time',
+                tooltip: l10n.editorInsertTime,
               ),
               const Spacer(),
               if (widget.showCodeButton)
                 IconButton(
                   onPressed: () => _insertText('`', '`'),
                   icon: const Icon(Icons.code),
-                  tooltip: 'Code',
+                  tooltip: l10n.editorCode,
                 ),
               if (widget.showSaveButton &&
                   widget.mode == EditorMode.embedded &&
                   _hasChanges)
                 TextButton(
                   onPressed: _saveContent,
-                  child: const Text('Save'),
+                  child: Text(l10n.commonSave),
                 ),
             ],
           ),
@@ -407,7 +411,7 @@ class MarkdownEditorState extends State<MarkdownEditor>
             if (_hasChanges)
               TextButton(
                 onPressed: _saveContent,
-                child: const Text('Save'),
+                child: Text(l10n.commonSave),
               ),
           ],
         ),
@@ -467,7 +471,9 @@ class MarkdownEditorState extends State<MarkdownEditor>
     if (!saved || !mounted) return;
     if (widget.mode == EditorMode.fullscreen) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(widget.saveSuccessMessage ?? 'Content saved')),
+        SnackBar(
+            content: Text(
+                widget.saveSuccessMessage ?? context.l10n.editorContentSaved)),
       );
     }
   }
@@ -554,11 +560,11 @@ class MarkdownEditorState extends State<MarkdownEditor>
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setState) => AlertDialog(
-          title: const Text('Insert Time'),
+          title: Text(context.l10n.editorInsertTime),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text('Select time:'),
+              Text(context.l10n.editorSelectTime),
               const SizedBox(height: 16),
               SizedBox(
                 width: double.infinity,
@@ -597,7 +603,8 @@ class MarkdownEditorState extends State<MarkdownEditor>
                     const Icon(Icons.preview, size: 16),
                     const SizedBox(width: 8),
                     Text(
-                      'Preview: @${_formatTime24Hour(selectedTime)}',
+                      context.l10n.editorTimePreview(
+                          '@${_formatTime24Hour(selectedTime)}'),
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                   ],
@@ -608,7 +615,7 @@ class MarkdownEditorState extends State<MarkdownEditor>
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: const Text('Cancel'),
+              child: Text(context.l10n.commonCancel),
             ),
             ElevatedButton(
               onPressed: () {
@@ -616,7 +623,7 @@ class MarkdownEditorState extends State<MarkdownEditor>
                 _insertText('@$timeStr ');
                 Navigator.of(context).pop();
               },
-              child: const Text('Insert'),
+              child: Text(context.l10n.editorInsert),
             ),
           ],
         ),
@@ -702,31 +709,32 @@ class _ConflictDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final what = deleted
-        ? 'Another app or a sync tool deleted this file while you were '
-            'editing it.'
-        : 'Another app or a sync tool changed this file while you were '
-            'editing it.';
+    final l10n = context.l10n;
+    final what =
+        deleted ? l10n.editorConflictDeleted : l10n.editorConflictChanged;
     return AlertDialog(
-      title: const Text('File changed outside PlaneTxt'),
-      content: Text(canKeepBoth
-          ? '$what\n\n"Keep both" saves your version as a separate note.'
-          : what),
+      title: Text(l10n.editorConflictTitle),
+      content: Text(
+          canKeepBoth ? '$what\n\n${l10n.editorConflictKeepBothHint}' : what),
       actions: [
         TextButton(
           onPressed: () =>
               Navigator.of(context).pop(_ConflictChoice.loadTheirs),
-          child: Text(deleted ? 'Discard mine' : 'Load theirs'),
+          child: Text(deleted
+              ? l10n.editorConflictDiscardMine
+              : l10n.editorConflictLoadTheirs),
         ),
         if (canKeepBoth)
           TextButton(
             onPressed: () =>
                 Navigator.of(context).pop(_ConflictChoice.keepBoth),
-            child: const Text('Keep both'),
+            child: Text(l10n.editorConflictKeepBoth),
           ),
         FilledButton(
           onPressed: () => Navigator.of(context).pop(_ConflictChoice.keepMine),
-          child: Text(deleted ? 'Recreate with mine' : 'Keep mine'),
+          child: Text(deleted
+              ? l10n.editorConflictRecreateWithMine
+              : l10n.editorConflictKeepMine),
         ),
       ],
     );

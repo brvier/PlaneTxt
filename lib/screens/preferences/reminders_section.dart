@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:planetxt/l10n/l10n.dart';
 import 'package:planetxt/providers/daily_file_provider.dart';
 import 'package:planetxt/services/file_monitor_service.dart';
 import 'package:planetxt/services/notification_service.dart';
@@ -11,11 +12,12 @@ class RemindersTile extends StatefulWidget {
   /// The choices offered: minutes before the event, null for off.
   static const List<int?> choices = [null, 0, 10, 30, 60];
 
-  static String describe(int? minutes) => switch (minutes) {
-        null => 'Off',
-        0 => 'When the event starts',
-        60 => '1 hour before',
-        final m => '$m minutes before',
+  static String describe(AppLocalizations l10n, int? minutes) =>
+      switch (minutes) {
+        null => l10n.remindersOff,
+        0 => l10n.remindersAtStart,
+        60 => l10n.remindersOneHourBefore,
+        final m => l10n.remindersMinutesBefore(m),
       };
 
   @override
@@ -31,8 +33,8 @@ class _RemindersTileState extends State<RemindersTile> {
       leading: Icon(_minutes == null
           ? Icons.notifications_off_outlined
           : Icons.notifications_active_outlined),
-      title: const Text('Event reminders'),
-      subtitle: Text(RemindersTile.describe(_minutes)),
+      title: Text(context.l10n.remindersTitle),
+      subtitle: Text(RemindersTile.describe(context.l10n, _minutes)),
       trailing: const Icon(Icons.arrow_forward_ios),
       onTap: _choose,
     );
@@ -42,10 +44,11 @@ class _RemindersTileState extends State<RemindersTile> {
     // -1 stands for "off" in the dialog: a null radio value would read as
     // "nothing selected".
     const off = -1;
+    final l10n = context.l10n;
     final chosen = await showDialog<int>(
       context: context,
       builder: (dialogContext) => SimpleDialog(
-        title: const Text('Event reminders'),
+        title: Text(l10n.remindersTitle),
         children: [
           RadioGroup<int>(
             groupValue: _minutes ?? off,
@@ -55,7 +58,7 @@ class _RemindersTileState extends State<RemindersTile> {
                 for (final minutes in RemindersTile.choices)
                   RadioListTile<int>(
                     value: minutes ?? off,
-                    title: Text(RemindersTile.describe(minutes)),
+                    title: Text(RemindersTile.describe(l10n, minutes)),
                   ),
               ],
             ),

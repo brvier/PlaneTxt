@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:planetxt/l10n/l10n.dart';
 import 'package:planetxt/widgets/inline_markdown.dart';
 
 class RefillTodo {
@@ -66,8 +67,9 @@ class _RefillDialogState extends State<RefillDialog> {
   @override
   Widget build(BuildContext context) {
     final rows = _rows;
+    final l10n = context.l10n;
     return AlertDialog(
-      title: const Text('Carry over undone todos'),
+      title: Text(l10n.refillTitle),
       content: SizedBox(
         width: double.maxFinite,
         height: 420,
@@ -77,16 +79,16 @@ class _RefillDialogState extends State<RefillDialog> {
             SizedBox(
               width: double.infinity,
               child: SegmentedButton<bool>(
-                segments: const [
+                segments: [
                   ButtonSegment(
                     value: true,
-                    label: Text('Move'),
-                    icon: Icon(Icons.drive_file_move_outline),
+                    label: Text(l10n.refillMove),
+                    icon: const Icon(Icons.drive_file_move_outline),
                   ),
                   ButtonSegment(
                     value: false,
-                    label: Text('Copy'),
-                    icon: Icon(Icons.copy),
+                    label: Text(l10n.refillCopy),
+                    icon: const Icon(Icons.copy),
                   ),
                 ],
                 selected: {_move},
@@ -96,10 +98,7 @@ class _RefillDialogState extends State<RefillDialog> {
             ),
             const SizedBox(height: 4),
             Text(
-              _move
-                  ? 'They leave their day and appear on the selected one.'
-                  : 'They stay in their day and also appear on the '
-                      'selected one.',
+              _move ? l10n.refillMoveHelp : l10n.refillCopyHelp,
               style: Theme.of(context).textTheme.bodySmall,
             ),
             Row(
@@ -107,12 +106,12 @@ class _RefillDialogState extends State<RefillDialog> {
                 TextButton(
                   onPressed: () => setState(() => _selected.addAll(
                       List.generate(widget.undoneTodos.length, (i) => i))),
-                  child: const Text('Select All'),
+                  child: Text(l10n.refillSelectAll),
                 ),
                 const SizedBox(width: 8),
                 TextButton(
                   onPressed: () => setState(_selected.clear),
-                  child: const Text('Select None'),
+                  child: Text(l10n.refillSelectNone),
                 ),
               ],
             ),
@@ -144,7 +143,7 @@ class _RefillDialogState extends State<RefillDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
+          child: Text(l10n.commonCancel),
         ),
         TextButton(
           onPressed: _selected.isEmpty
@@ -157,7 +156,7 @@ class _RefillDialogState extends State<RefillDialog> {
                   widget.onRefill(selectedTodos, move: _move);
                   Navigator.of(context).pop();
                 },
-          child: Text(_move ? 'Move here' : 'Copy here'),
+          child: Text(_move ? l10n.refillMoveHere : l10n.refillCopyHere),
         ),
       ],
     );

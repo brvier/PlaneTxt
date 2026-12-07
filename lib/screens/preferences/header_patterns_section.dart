@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:planetxt/l10n/l10n.dart';
 import 'package:planetxt/providers/theme_provider.dart';
 
 class HeaderPatternTile extends StatelessWidget {
@@ -20,7 +21,9 @@ class HeaderPatternTile extends StatelessWidget {
     return ListTile(
       leading: Icon(icon),
       title: Text(title),
-      subtitle: Text(regex.isEmpty ? 'No pattern set' : 'Pattern: $regex'),
+      subtitle: Text(regex.isEmpty
+          ? context.l10n.headersNoPattern
+          : context.l10n.headersPattern(regex)),
       trailing: const Icon(Icons.arrow_forward_ios),
       onTap: onTap,
     );
@@ -49,8 +52,9 @@ void showHeaderRegexDialog(
           children: [
             Text(description, style: const TextStyle(fontSize: 14)),
             const SizedBox(height: 16),
-            const Text('Example patterns:',
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+            Text(context.l10n.headersExamplePatterns,
+                style: const TextStyle(
+                    fontWeight: FontWeight.bold, fontSize: 14)),
             const SizedBox(height: 8),
             Text('? $example',
                 style: const TextStyle(fontFamily: 'monospace', fontSize: 12)),
@@ -60,10 +64,10 @@ void showHeaderRegexDialog(
             TextField(
               controller: controller,
               decoration: InputDecoration(
-                labelText: 'Regex Pattern',
+                labelText: context.l10n.headersRegexLabel,
                 hintText: example,
                 border: const OutlineInputBorder(),
-                helperText: 'Use regex syntax. ^ matches start of line.',
+                helperText: context.l10n.headersRegexHelper,
               ),
               style: const TextStyle(fontFamily: 'monospace', fontSize: 12),
             ),
@@ -73,28 +77,29 @@ void showHeaderRegexDialog(
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
+          child: Text(context.l10n.commonCancel),
         ),
         TextButton(
           onPressed: () {
             final regex = controller.text.trim();
+            final l10n = context.l10n;
             try {
               RegExp(regex);
               onSave(regex);
               Navigator.of(context).pop();
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Pattern saved successfully')),
+                SnackBar(content: Text(l10n.headersSaved)),
               );
             } catch (e) {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
-                  content: Text('Invalid regex pattern: $e'),
+                  content: Text(l10n.headersInvalid('$e')),
                   backgroundColor: Colors.red,
                 ),
               );
             }
           },
-          child: const Text('Save'),
+          child: Text(context.l10n.commonSave),
         ),
       ],
     ),

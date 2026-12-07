@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:planetxt/l10n/l10n.dart';
 import 'package:planetxt/providers/daily_file_provider.dart';
 import 'package:planetxt/providers/directory_provider.dart';
 import 'package:planetxt/providers/note_file_provider.dart';
@@ -22,8 +23,10 @@ class StorageSection extends StatelessWidget {
             themeProvider.storageTreeUri != null;
         return ListTile(
           leading: const Icon(Icons.folder),
-          title: const Text('Storage Location'),
-          subtitle: Text(themeProvider.getDisplayStoragePath()),
+          title: Text(context.l10n.storageLocationTitle),
+          subtitle: Text(hasCustom
+              ? themeProvider.getDisplayStoragePath()
+              : context.l10n.storageDefaultDisplay),
           trailing: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -32,7 +35,7 @@ class StorageSection extends StatelessWidget {
                   onPressed: () =>
                       _resetStorageLocation(context, themeProvider),
                   icon: const Icon(Icons.refresh),
-                  tooltip: 'Reset to default',
+                  tooltip: context.l10n.storageResetTooltip,
                 ),
               const Icon(Icons.arrow_forward_ios),
             ],
@@ -49,32 +52,31 @@ class StorageSection extends StatelessWidget {
         themeProvider.storageTreeUri != null;
     // Storage is switched with the section's context, after the dialog
     // closed: the dialog's own context unmounts during the switch.
+    final l10n = context.l10n;
     showDialog(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Choose Storage Location'),
+        title: Text(l10n.storageChooseTitle),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'Select where you want to store your PlaneTxt files:',
-              style: TextStyle(fontWeight: FontWeight.w500),
+            Text(
+              l10n.storageChoosePrompt,
+              style: const TextStyle(fontWeight: FontWeight.w500),
             ),
             const SizedBox(height: 8),
             Text(
               Platform.isAndroid
-                  ? 'Pick a folder synced by Syncthing, Dropbox, etc. to '
-                      'access your files from other devices. No special '
-                      'permission is required.'
-                  : 'Pick any folder to share your files with other tools.',
+                  ? l10n.storageChooseHintAndroid
+                  : l10n.storageChooseHintOther,
               style: Theme.of(dialogContext).textTheme.bodySmall,
             ),
             const SizedBox(height: 16),
             ListTile(
               leading: const Icon(Icons.folder_special),
-              title: const Text('Default Location'),
-              subtitle: Text(defaultLocationDescription),
+              title: Text(l10n.storageDefaultTitle),
+              subtitle: Text(defaultLocationDescription(l10n)),
               trailing: !hasCustom
                   ? const Icon(Icons.check, color: Colors.green)
                   : null,
@@ -87,8 +89,8 @@ class StorageSection extends StatelessWidget {
             ),
             ListTile(
               leading: const Icon(Icons.folder_open),
-              title: const Text('Custom Folder'),
-              subtitle: const Text('Choose a folder (e.g. a synced one)'),
+              title: Text(l10n.storageCustomTitle),
+              subtitle: Text(l10n.storageCustomSubtitle),
               trailing: hasCustom
                   ? const Icon(Icons.check, color: Colors.green)
                   : null,
@@ -102,7 +104,7 @@ class StorageSection extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text('Cancel'),
+            child: Text(l10n.commonCancel),
           ),
         ],
       ),
@@ -110,10 +112,10 @@ class StorageSection extends StatelessWidget {
   }
 
   /// What the default location means for the user's files.
-  static String get defaultLocationDescription => Platform.isAndroid
-      ? 'Private to PlaneTxt: sync apps cannot see it, and uninstalling '
-          'the app deletes it'
-      : 'The Org folder in your Documents';
+  static String defaultLocationDescription(AppLocalizations l10n) =>
+      Platform.isAndroid
+          ? l10n.storageDefaultDescriptionAndroid
+          : l10n.storageDefaultDescriptionOther;
 
   /// Let the user pick a storage folder and switch to it. [context] must
   /// outlive the picker - not a dialog's context. Returns whether the
@@ -122,6 +124,7 @@ class StorageSection extends StatelessWidget {
     final themeProvider = context.read<ThemeProvider>();
     final messenger = ScaffoldMessenger.of(context);
     final errorColor = Theme.of(context).colorScheme.error;
+    final l10n = context.l10n;
     try {
       final String location;
       if (Platform.isAndroid) {
@@ -142,8 +145,7 @@ class StorageSection extends StatelessWidget {
           await testFile.delete();
         } catch (e) {
           messenger.showSnackBar(SnackBar(
-            content: Text('Cannot write to $selected: $e\n'
-                'The storage location was not changed.'),
+            content: Text(l10n.storageCannotWrite(selected, '$e')),
             backgroundColor: errorColor,
             duration: const Duration(seconds: 5),
           ));
@@ -156,13 +158,13 @@ class StorageSection extends StatelessWidget {
       if (!context.mounted) return true;
       await reinitializeStorage(context);
       messenger.showSnackBar(SnackBar(
-        content: Text('Storage location changed to: $location'),
-        action: SnackBarAction(label: 'OK', onPressed: () {}),
+        content: Text(l10n.storageChanged(location)),
+        action: SnackBarAction(label: l10n.commonOk, onPressed: () {}),
       ));
       return true;
     } catch (e) {
       messenger.showSnackBar(SnackBar(
-        content: Text('Error selecting folder: $e'),
+        content: Text(l10n.storagePickError('$e')),
         backgroundColor: errorColor,
       ));
       return false;
@@ -171,17 +173,16 @@ class StorageSection extends StatelessWidget {
 
   void _resetStorageLocation(
       BuildContext context, ThemeProvider themeProvider) {
+    final l10n = context.l10n;
     showDialog(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Reset Storage Location'),
-        content: const Text(
-          'Are you sure you want to reset the storage location to the default folder?',
-        ),
+        title: Text(l10n.storageResetTitle),
+        content: Text(l10n.storageResetConfirm),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text('Cancel'),
+            child: Text(l10n.commonCancel),
           ),
           TextButton(
             onPressed: () async {
@@ -198,12 +199,11 @@ class StorageSection extends StatelessWidget {
               await reinitializeStorage(context);
               if (context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                      content: Text('Storage location reset to default')),
+                  SnackBar(content: Text(l10n.storageResetDone)),
                 );
               }
             },
-            child: const Text('Reset'),
+            child: Text(l10n.storageResetButton),
           ),
         ],
       ),

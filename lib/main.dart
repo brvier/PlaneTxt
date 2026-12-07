@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:planetxt/constants/app_constants.dart';
+import 'package:planetxt/l10n/l10n.dart';
 import 'package:planetxt/providers/directory_provider.dart';
 import 'package:planetxt/providers/daily_file_provider.dart';
 import 'package:planetxt/providers/note_file_provider.dart';
@@ -49,6 +50,11 @@ class PlaneTxtApp extends StatelessWidget {
             theme: themeProvider.lightTheme,
             darkTheme: themeProvider.darkTheme,
             themeMode: themeProvider.themeMode,
+            // The device's language when translated, English otherwise.
+            // Dates shown are formatted with AppLocalizations.dateLocale,
+            // never Intl.defaultLocale: file names must keep Latin digits.
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: const MainScreen(),
             debugShowCheckedModeBanner: false,
           );

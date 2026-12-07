@@ -7,6 +7,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:planetxt/constants/app_constants.dart';
+import 'package:planetxt/l10n/l10n.dart';
 import 'package:planetxt/services/in_app_reminder_scheduler.dart';
 import 'package:planetxt/services/shared_prefs_service.dart';
 import 'package:planetxt/services/storage_service.dart';
@@ -100,15 +101,13 @@ class NotificationService {
   }
 
   static const String _channelId = 'event_reminders';
-  static const String _channelName = 'Event Reminders';
-  static const String _channelDesc =
-      'Notifications for upcoming events in PlaneTxt';
 
-  NotificationDetails get _notificationDetails => const NotificationDetails(
+  /// In the device's language: notifications have no BuildContext.
+  NotificationDetails get _notificationDetails => NotificationDetails(
         android: AndroidNotificationDetails(
           _channelId,
-          _channelName,
-          channelDescription: _channelDesc,
+          deviceL10n.notificationChannelName,
+          channelDescription: deviceL10n.notificationChannelDescription,
           importance: Importance.max,
           priority: Priority.max,
           showWhen: true,
@@ -118,14 +117,14 @@ class NotificationService {
           category: AndroidNotificationCategory.reminder,
           visibility: NotificationVisibility.public,
         ),
-        iOS: DarwinNotificationDetails(
+        iOS: const DarwinNotificationDetails(
           presentAlert: true,
           presentBadge: true,
           presentSound: true,
         ),
         linux: LinuxNotificationDetails(
           urgency: LinuxNotificationUrgency.normal,
-          defaultActionName: 'Open notification',
+          defaultActionName: deviceL10n.notificationOpenAction,
         ),
       );
 
@@ -142,15 +141,15 @@ class NotificationService {
       Log.e('NotificationService: Failed to get timezone', error: e);
     }
 
-    const initSettings = InitializationSettings(
-      android: AndroidInitializationSettings('@mipmap/ic_launcher'),
-      iOS: DarwinInitializationSettings(
+    final initSettings = InitializationSettings(
+      android: const AndroidInitializationSettings('@mipmap/ic_launcher'),
+      iOS: const DarwinInitializationSettings(
         requestAlertPermission: true,
         requestBadgePermission: true,
         requestSoundPermission: true,
       ),
       linux: LinuxInitializationSettings(
-        defaultActionName: 'Open notification',
+        defaultActionName: deviceL10n.notificationOpenAction,
       ),
     );
 
@@ -179,11 +178,12 @@ class NotificationService {
           .resolvePlatformSpecificImplementation<
               AndroidFlutterLocalNotificationsPlugin>();
       if (androidPlugin != null) {
+        // Created again at each start: renamed when the language changed.
         await androidPlugin.createNotificationChannel(
-          const AndroidNotificationChannel(
+          AndroidNotificationChannel(
             _channelId,
-            _channelName,
-            description: _channelDesc,
+            deviceL10n.notificationChannelName,
+            description: deviceL10n.notificationChannelDescription,
             importance: Importance.max,
             playSound: true,
             enableVibration: true,

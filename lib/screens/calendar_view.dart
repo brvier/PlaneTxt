@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:planetxt/constants/app_constants.dart';
+import 'package:planetxt/l10n/l10n.dart';
 import 'package:planetxt/models/daily_file.dart';
 import 'package:planetxt/models/expected_content.dart';
 import 'package:planetxt/providers/daily_file_provider.dart';
@@ -87,6 +88,7 @@ class _CalendarViewState extends State<CalendarView> {
             Container(
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
               child: TableCalendar<DailyFile>(
+                locale: context.l10n.dateLocale,
                 firstDay: _firstDay,
                 lastDay: _lastDay,
                 focusedDay: _focusedDay,
@@ -172,6 +174,7 @@ class _CalendarViewState extends State<CalendarView> {
     final dateString = _formatDate(_selectedDay!);
     final dailyFile = dailyFileProvider.getDailyFileFromCache(dateString);
     final isToday = isSameDay(_selectedDay, DateTime.now());
+    final l10n = context.l10n;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -180,7 +183,7 @@ class _CalendarViewState extends State<CalendarView> {
           children: [
             Expanded(
               child: Text(
-                DateFormat('EEE d MMM').format(_selectedDay!),
+                DateFormat('EEE d MMM', l10n.dateLocale).format(_selectedDay!),
                 style: Theme.of(context).textTheme.titleMedium,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -188,46 +191,46 @@ class _CalendarViewState extends State<CalendarView> {
             if (!isToday)
               TextButton(
                 onPressed: () => _selectDay(DateTime.now()),
-                child: const Text('Today'),
+                child: Text(l10n.calendarToday),
               ),
             IconButton(
               visualDensity: VisualDensity.compact,
               onPressed: () => Navigator.of(context).push(MaterialPageRoute(
                   builder: (_) => const SearchScreen())),
               icon: const Icon(Icons.search),
-              tooltip: 'Search days and notes',
+              tooltip: l10n.calendarSearchTooltip,
             ),
             IconButton(
               visualDensity: VisualDensity.compact,
               onPressed: () => _showQuickAddModal(context, dailyFileProvider),
               icon: const Icon(Icons.add),
-              tooltip: 'Quick add event or todo',
+              tooltip: l10n.calendarQuickAddTooltip,
             ),
             IconButton(
               visualDensity: VisualDensity.compact,
               onPressed: () =>
                   _openDailyEditor(context, dailyFileProvider, dateString),
               icon: const Icon(Icons.edit),
-              tooltip: 'Edit daily notes',
+              tooltip: l10n.calendarEditTooltip,
             ),
             PopupMenuButton<VoidCallback>(
-              tooltip: 'More',
+              tooltip: l10n.calendarMoreTooltip,
               onSelected: (action) => action(),
               itemBuilder: (_) => [
                 PopupMenuItem(
                   value: () =>
                       _showRefillDialog(context, dailyFileProvider, dateString),
-                  child: const ListTile(
-                    leading: Icon(Icons.redo),
-                    title: Text('Carry over undone todos'),
+                  child: ListTile(
+                    leading: const Icon(Icons.redo),
+                    title: Text(l10n.calendarCarryOverMenu),
                   ),
                 ),
                 PopupMenuItem(
                   value: () => Navigator.of(context).push(MaterialPageRoute(
                       builder: (_) => WeekReviewScreen(day: _selectedDay!))),
-                  child: const ListTile(
-                    leading: Icon(Icons.view_week_outlined),
-                    title: Text('Week review'),
+                  child: ListTile(
+                    leading: const Icon(Icons.view_week_outlined),
+                    title: Text(l10n.calendarWeekReviewMenu),
                   ),
                 ),
               ],
@@ -271,7 +274,9 @@ class _CalendarViewState extends State<CalendarView> {
       return const SizedBox.shrink();
     }
     final count = latest.todos.length;
-    final day = DateFormat('EEE d MMM').format(_parseDateFromString(latest.date));
+    final l10n = context.l10n;
+    final day = DateFormat('EEE d MMM', l10n.dateLocale)
+        .format(_parseDateFromString(latest.date));
     return Card(
       margin: const EdgeInsets.only(top: 8),
       child: Padding(
@@ -279,15 +284,13 @@ class _CalendarViewState extends State<CalendarView> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(count == 1
-                ? '1 todo left undone on $day'
-                : '$count todos left undone on $day'),
+            Text(l10n.calendarUndoneOn(count, day)),
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 TextButton(
                   onPressed: () => _answerCarryOver(today),
-                  child: const Text('Dismiss'),
+                  child: Text(l10n.commonDismiss),
                 ),
                 TextButton(
                   onPressed: () {
@@ -295,7 +298,7 @@ class _CalendarViewState extends State<CalendarView> {
                     _showRefillDialog(context, dailyFileProvider, today,
                         preselectDate: latest.date);
                   },
-                  child: const Text('Carry over'),
+                  child: Text(l10n.calendarCarryOver),
                 ),
               ],
             ),
@@ -319,6 +322,7 @@ class _CalendarViewState extends State<CalendarView> {
   Widget _buildEmptyDay(
       DailyFileProvider dailyFileProvider, String dateString, bool isToday) {
     final theme = Theme.of(context);
+    final l10n = context.l10n;
     return Center(
       child: Padding(
         padding: const EdgeInsets.only(top: 24),
@@ -328,7 +332,7 @@ class _CalendarViewState extends State<CalendarView> {
                 size: 48, color: theme.colorScheme.outline),
             const SizedBox(height: 12),
             Text(
-              isToday ? 'Nothing planned yet today' : 'Nothing for this day',
+              isToday ? l10n.calendarNothingToday : l10n.calendarNothingThisDay,
               style: theme.textTheme.titleMedium,
             ),
             const SizedBox(height: 16),
@@ -336,13 +340,14 @@ class _CalendarViewState extends State<CalendarView> {
               onPressed: () =>
                   _openDailyEditor(context, dailyFileProvider, dateString),
               icon: const Icon(Icons.edit),
-              label: Text(isToday ? 'Start the day' : 'Write this day'),
+              label: Text(
+                  isToday ? l10n.calendarStartDay : l10n.calendarWriteDay),
             ),
             const SizedBox(height: 8),
             TextButton.icon(
               onPressed: () => _showQuickAddModal(context, dailyFileProvider),
               icon: const Icon(Icons.add),
-              label: const Text('Quick add'),
+              label: Text(l10n.calendarQuickAdd),
             ),
           ],
         ),
@@ -401,7 +406,7 @@ class _CalendarViewState extends State<CalendarView> {
     Log.e('❌ CalendarView: Cannot save daily file', error: error);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('Could not save: $error'),
+        content: Text(context.l10n.calendarSaveFailed('$error')),
         backgroundColor: Theme.of(context).colorScheme.error,
       ),
     );
@@ -413,8 +418,7 @@ class _CalendarViewState extends State<CalendarView> {
     Log.e('❌ CalendarView: Cannot read daily file', error: error);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: const Text("This day's file could not be read (is it valid "
-            'UTF-8 text?). It was left untouched.'),
+        content: Text(context.l10n.calendarReadFailed),
         backgroundColor: Theme.of(context).colorScheme.error,
       ),
     );
@@ -507,8 +511,8 @@ class _CalendarViewState extends State<CalendarView> {
     return '${date.year}${date.month.toString().padLeft(2, '0')}${date.day.toString().padLeft(2, '0')}';
   }
 
-  String _formatDisplayDate(DateTime date) {
-    return '${date.day}/${date.month}/${date.year}';
+  String _formatDisplayDate(DateTime date, String? locale) {
+    return DateFormat('d/M/y', locale).format(date);
   }
 
   Widget _buildCustomDay(BuildContext context, DateTime day,
@@ -544,6 +548,7 @@ class _CalendarViewState extends State<CalendarView> {
       DailyFileProvider dailyFileProvider, String currentDate,
       {String? preselectDate}) {
     final undoneTodos = <RefillTodo>[];
+    final l10n = context.l10n;
 
     // Every daily file strictly before the selected day, newest first —
     // dailyFiles is already sorted by date descending.
@@ -555,7 +560,7 @@ class _CalendarViewState extends State<CalendarView> {
           undoneTodos.add(RefillTodo(
             text: task.text,
             sourceDate: dailyFile.date,
-            sourceDateDisplay: DateFormat('EEE d MMM yyyy')
+            sourceDateDisplay: DateFormat('EEE d MMM yyyy', l10n.dateLocale)
                 .format(_parseDateFromString(dailyFile.date)),
           ));
         }
@@ -564,7 +569,7 @@ class _CalendarViewState extends State<CalendarView> {
 
     if (undoneTodos.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('No undone todos found in previous days')),
+        SnackBar(content: Text(l10n.calendarNoUndoneTodos)),
       );
       return;
     }
@@ -610,10 +615,15 @@ class _CalendarViewState extends State<CalendarView> {
     }
     if (context.mounted) {
       setState(() {});
+      final l10n = context.l10n;
+      final count = selectedTodos.length;
+      final date = _formatDisplayDate(
+          _parseDateFromString(targetDate), l10n.dateLocale);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-            content: Text(
-                '${move ? 'Moved' : 'Copied'} ${selectedTodos.length} todo(s) to ${_formatDisplayDate(_parseDateFromString(targetDate))}')),
+            content: Text(move
+                ? l10n.calendarTodosMoved(count, date)
+                : l10n.calendarTodosCopied(count, date))),
       );
     }
   }

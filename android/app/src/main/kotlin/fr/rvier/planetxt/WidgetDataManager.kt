@@ -32,7 +32,7 @@ object WidgetDataManager {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as android.app.AlarmManager
                 if (!alarmManager.canScheduleExactAlarms()) {
-                    val message = "Exact alarms disabled - please allow PlaneTxt"
+                    val message = context.getString(R.string.widget_exact_alarms_disabled)
                     Log.w(TAG, message)
                     FileHelper.showWidgetError(context, message, triggerWidgetUpdate)
                 }
@@ -49,7 +49,7 @@ object WidgetDataManager {
             } else {
                 val storagePath = FileHelper.getStoragePath(context)
                 if (storagePath == null) {
-                    val message = "Storage path not configured"
+                    val message = context.getString(R.string.widget_storage_not_configured)
                     Log.e(TAG, message)
                     FileHelper.showWidgetError(context, message, triggerWidgetUpdate)
                     return
@@ -64,7 +64,7 @@ object WidgetDataManager {
             }
 
             if (content == null || content.isBlank()) {
-                val message = "No content for today"
+                val message = context.getString(R.string.widget_no_content_today)
                 Log.i(TAG, message)
                 updateWidgetContent(context, message, todayDate, triggerWidgetUpdate)
                 return
@@ -75,14 +75,17 @@ object WidgetDataManager {
             val todos = MarkdownParser.parseTodos(content)
             
             // Format widget content
-            val widgetContent = MarkdownParser.formatWidgetContent(events, todos)
+            val widgetContent = MarkdownParser.formatWidgetContent(context, events, todos)
             
             // Update SharedPreferences with widget content
             updateWidgetContent(context, widgetContent, todayDate, triggerWidgetUpdate)
             
             Log.i(TAG, "Widget updated successfully")
         } catch (e: Exception) {
-            val message = "⚠️ Error: ${e.message ?: "Unknown error"}"
+            val message = context.getString(
+                R.string.widget_error,
+                e.message ?: context.getString(R.string.widget_unknown_error)
+            )
             Log.e(TAG, "Error loading and updating widget", e)
             FileHelper.showWidgetError(context, message, triggerWidgetUpdate)
         }

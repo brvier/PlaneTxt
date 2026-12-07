@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:planetxt/l10n/l10n.dart';
 import 'package:planetxt/providers/daily_file_provider.dart';
 import 'package:planetxt/utils/week_review.dart';
 import 'package:planetxt/widgets/inline_markdown.dart';
@@ -30,22 +31,25 @@ class _WeekReviewScreenState extends State<WeekReviewScreen> {
         tasksOf: provider.getTasks, eventsOf: provider.getCalendarEvents);
     final sunday = DateTime(
         review.monday.year, review.monday.month, review.monday.day + 6);
-    final range = '${DateFormat('d MMM').format(review.monday)} to '
-        '${DateFormat('d MMM yyyy').format(sunday)}';
+    final l10n = context.l10n;
+    final locale = l10n.dateLocale;
+    final range = l10n.weekReviewRange(
+        DateFormat('d MMM', locale).format(review.monday),
+        DateFormat('d MMM yyyy', locale).format(sunday));
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Week review'),
+        title: Text(l10n.weekReviewTitle),
         actions: [
           IconButton(
             onPressed: () => _moveWeek(-1),
             icon: const Icon(Icons.chevron_left),
-            tooltip: 'Previous week',
+            tooltip: l10n.weekReviewPreviousWeek,
           ),
           IconButton(
             onPressed: () => _moveWeek(1),
             icon: const Icon(Icons.chevron_right),
-            tooltip: 'Next week',
+            tooltip: l10n.weekReviewNextWeek,
           ),
         ],
       ),
@@ -55,13 +59,13 @@ class _WeekReviewScreenState extends State<WeekReviewScreen> {
           Text(range, style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 8),
           Text(
-            '${review.done.length} done, ${review.open.length} still open, '
-            '${review.events.length} event(s)',
+            l10n.weekReviewSummary(review.done.length, review.open.length,
+                review.events.length),
             style: Theme.of(context).textTheme.bodyMedium,
           ),
           if (review.carried.isNotEmpty)
             _Section(
-              title: 'Carried over',
+              title: l10n.weekReviewCarriedOver,
               icon: Icons.redo,
               children: [
                 for (final c in review.carried)
@@ -72,13 +76,13 @@ class _WeekReviewScreenState extends State<WeekReviewScreen> {
                         ? Icons.check_box
                         : Icons.check_box_outline_blank),
                     title: InlineMarkdown(data: c.text),
-                    subtitle: Text('on ${c.days} days'),
+                    subtitle: Text(l10n.weekReviewOnDays(c.days)),
                   ),
               ],
             ),
           if (review.open.isNotEmpty)
             _Section(
-              title: 'Still open',
+              title: l10n.weekReviewStillOpen,
               icon: Icons.check_box_outline_blank,
               children: [
                 for (final t in review.open)
@@ -87,7 +91,7 @@ class _WeekReviewScreenState extends State<WeekReviewScreen> {
             ),
           if (review.done.isNotEmpty)
             _Section(
-              title: 'Done',
+              title: l10n.weekReviewDone,
               icon: Icons.check_box,
               children: [
                 for (final t in review.done)
@@ -96,7 +100,7 @@ class _WeekReviewScreenState extends State<WeekReviewScreen> {
             ),
           if (review.events.isNotEmpty)
             _Section(
-              title: 'Events',
+              title: l10n.weekReviewEvents,
               icon: Icons.event,
               children: [
                 for (final e in review.events)
@@ -104,8 +108,8 @@ class _WeekReviewScreenState extends State<WeekReviewScreen> {
                     dense: true,
                     contentPadding: EdgeInsets.zero,
                     title: InlineMarkdown(data: e.displayTitle),
-                    subtitle: Text(
-                        DateFormat('EEE d MMM, HH:mm').format(e.time)),
+                    subtitle: Text(DateFormat('EEE d MMM, HH:mm', locale)
+                        .format(e.time)),
                     onTap: () => _openDay(context, e.date),
                   ),
               ],
@@ -120,7 +124,8 @@ class _WeekReviewScreenState extends State<WeekReviewScreen> {
         dense: true,
         contentPadding: EdgeInsets.zero,
         title: InlineMarkdown(data: text),
-        subtitle: Text(DateFormat('EEE d MMM').format(_parse(date))),
+        subtitle: Text(DateFormat('EEE d MMM', context.l10n.dateLocale)
+            .format(_parse(date))),
         onTap: () => _openDay(context, date),
       );
 

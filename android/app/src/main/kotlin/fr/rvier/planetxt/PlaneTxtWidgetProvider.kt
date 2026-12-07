@@ -61,7 +61,10 @@ class PlaneTxtWidgetProvider : HomeWidgetProvider() {
             val views = RemoteViews(context.packageName, R.layout.planetxt_widget_layout)
             
             // Get data from SharedPreferences
-            val dailyContent = widgetData.getString("widget_daily_content", "No content")
+            val dailyContent = widgetData.getString(
+                "widget_daily_content",
+                context.getString(R.string.widget_no_content)
+            )
             val date = widgetData.getString("widget_date", "")
 
             val isDarkTheme = getBooleanCompat(widgetData, "widget_dark_theme", false)

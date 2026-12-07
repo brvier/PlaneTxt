@@ -1,3 +1,4 @@
+import 'package:planetxt/l10n/l10n.dart';
 import 'package:planetxt/utils/logger.dart';
 
 /// Names the file of a day, and recognises the days' files by their name,
@@ -77,28 +78,30 @@ class DailyFileNaming {
         : trimmed;
   }
 
-  /// Why [template] cannot name the days' files, or null when it can.
-  static String? validate(String template) {
+  /// Why [template] cannot name the days' files, or null when it can; in
+  /// the language of [l10n], the device's when not given.
+  static String? validate(String template, {AppLocalizations? l10n}) {
+    AppLocalizations strings() => l10n ?? deviceL10n;
     final normalized = normalize(template);
-    if (normalized.isEmpty) return 'The template cannot be empty.';
+    if (normalized.isEmpty) return strings().errorTemplateEmpty;
     if (normalized.contains('/') || normalized.contains('\\')) {
-      return 'The template cannot hold a path separator.';
+      return strings().errorTemplatePathSeparator;
     }
     // A name that no synced filesystem would take, or that the stores use
     // for the temporary copy of a write in progress.
     if (_illegalInName.hasMatch(normalized)) {
-      return 'The template cannot hold : * ? " < > | characters.';
+      return strings().errorTemplateIllegalCharacters;
     }
     if (normalized.startsWith('.')) {
-      return 'The template cannot start with a dot.';
+      return strings().errorTemplateLeadingDot;
     }
     for (final placeholder in const ['YYYY', 'MM', 'DD']) {
       final count = _placeholder
           .allMatches(normalized)
           .where((m) => m.group(0) == placeholder)
           .length;
-      if (count == 0) return 'The template must hold $placeholder.';
-      if (count > 1) return 'The template must hold $placeholder only once.';
+      if (count == 0) return strings().errorTemplateMissing(placeholder);
+      if (count > 1) return strings().errorTemplateRepeated(placeholder);
     }
     return null;
   }

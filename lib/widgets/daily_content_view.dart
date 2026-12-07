@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:planetxt/l10n/l10n.dart';
 import 'package:planetxt/models/calendar_event.dart';
 import 'package:planetxt/providers/daily_file_provider.dart';
 import 'package:planetxt/utils/markdown_parser.dart';
@@ -56,13 +57,13 @@ class DailyContentView extends StatelessWidget {
           children: [
             _TextSection(
               icon: Icons.history_edu,
-              title: 'Logs',
+              title: context.l10n.dayLogs,
               lines: dailyFileProvider.getLogs(dateString, logHeaderRegex),
             ),
             const SizedBox(height: 12),
             _TextSection(
               icon: Icons.notes,
-              title: 'Notes',
+              title: context.l10n.dayNotes,
               lines: dailyFileProvider.getNotes(dateString,
                   logHeaderRegex: logHeaderRegex),
             ),
@@ -91,7 +92,7 @@ class CalendarEventsSection extends StatelessWidget {
 
     return _SectionContainer(
       icon: Icons.schedule,
-      title: 'Events',
+      title: context.l10n.dayEvents,
       children: events.map((event) => _EventRow(event: event)).toList(),
     );
   }
@@ -175,7 +176,7 @@ class TasksSection extends StatelessWidget {
 
     return _SectionContainer(
       icon: Icons.task_alt,
-      title: 'Tasks',
+      title: context.l10n.dayTasks,
       children: tasks.map((task) {
         final done = pendingTasks[task.line] ?? task.isCompleted;
         return _TaskRow(

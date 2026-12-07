@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:planetxt/l10n/l10n.dart';
 import 'package:planetxt/models/note_file.dart';
 import 'package:planetxt/utils/text_direction.dart';
 
@@ -26,7 +27,8 @@ class NoteListItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final preview = _getPreview(note.content);
+    final l10n = context.l10n;
+    final preview = _getPreview(note.content, l10n);
     return Card(
       margin: const EdgeInsets.only(bottom: 8),
       child: ListTile(
@@ -80,44 +82,44 @@ class NoteListItem extends StatelessWidget {
           },
           itemBuilder: (context) => [
             if (onShare != null)
-              const PopupMenuItem(
+              PopupMenuItem(
                 value: 'share',
                 child: Row(
                   children: [
-                    Icon(Icons.share),
-                    SizedBox(width: 8),
-                    Text('Share'),
+                    const Icon(Icons.share),
+                    const SizedBox(width: 8),
+                    Text(l10n.commonShare),
                   ],
                 ),
               ),
             if (onArchive != null)
-              const PopupMenuItem(
+              PopupMenuItem(
                 value: 'archive',
                 child: Row(
                   children: [
-                    Icon(Icons.archive_outlined),
-                    SizedBox(width: 8),
-                    Text('Archive'),
+                    const Icon(Icons.archive_outlined),
+                    const SizedBox(width: 8),
+                    Text(l10n.commonArchive),
                   ],
                 ),
               ),
-            const PopupMenuItem(
+            PopupMenuItem(
               value: 'rename',
               child: Row(
                 children: [
-                  Icon(Icons.edit),
-                  SizedBox(width: 8),
-                  Text('Rename'),
+                  const Icon(Icons.edit),
+                  const SizedBox(width: 8),
+                  Text(l10n.commonRename),
                 ],
               ),
             ),
-            const PopupMenuItem(
+            PopupMenuItem(
               value: 'delete',
               child: Row(
                 children: [
-                  Icon(Icons.delete),
-                  SizedBox(width: 8),
-                  Text('Delete'),
+                  const Icon(Icons.delete),
+                  const SizedBox(width: 8),
+                  Text(l10n.commonDelete),
                 ],
               ),
             ),
@@ -128,9 +130,9 @@ class NoteListItem extends StatelessWidget {
     );
   }
 
-  String _getPreview(String content) {
+  String _getPreview(String content, AppLocalizations l10n) {
     if (content.isEmpty) {
-      return 'Empty note';
+      return l10n.noteItemEmpty;
     }
 
     // Remove markdown syntax for preview
@@ -146,6 +148,6 @@ class NoteListItem extends StatelessWidget {
             '') // Remove numbered list markers
         .trim();
 
-    return preview.isEmpty ? 'Empty note' : preview;
+    return preview.isEmpty ? l10n.noteItemEmpty : preview;
   }
 }

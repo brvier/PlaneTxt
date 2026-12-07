@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:planetxt/l10n/l10n.dart';
 import 'package:planetxt/widgets/markdown_editor.dart';
 
 class DailyEditorFullscreen extends StatefulWidget {
@@ -26,23 +27,21 @@ class DailyEditorFullscreen extends StatefulWidget {
 class DailyEditorFullscreenState extends State<DailyEditorFullscreen> {
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return MarkdownEditor(
       initialContent: widget.initialContent,
       diskContent: widget.diskContent,
       onSave: widget.onSave,
       onAutoSave: widget.onAutoSave,
       onSaveCopy: widget.onSaveCopy,
-      title: 'Daily Notes - ${_formatDate(widget.date)}',
-      hintText:
-          'Write your daily notes here...\n\nYou can use Markdown syntax:\n'
-          '# Header\n- @09:30 event\n- [ ] todo item\n**bold** *italic*\n'
-          '- bullet list\n1. numbered list',
+      title: l10n.editorDailyTitle(_formatDate(widget.date)),
+      hintText: l10n.editorDailyHint,
       mode: EditorMode.fullscreen,
       showHeaderButton: true,
       showCodeButton: true,
       showToggleTodo: true,
       showSaveButton: true,
-      saveSuccessMessage: 'Daily notes saved',
+      saveSuccessMessage: l10n.editorDailySaved,
     );
   }
 

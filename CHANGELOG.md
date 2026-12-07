@@ -4,6 +4,7 @@
 
 ### Added
 - Todos, logs and notes show their Markdown rendered - bold, italic, code - and their links open in the browser, in the day view, the week review and the carry-over dialog. A done todo keeps its links struck through ([#5](https://github.com/brvier/PlaneTxt/issues/5))
+- The interface speaks the device's language: English and French for now, dates and the home screen widget included. Its texts live in `lib/l10n/*.arb`, ready for more languages ([#6](https://github.com/brvier/PlaneTxt/issues/6))
 
 ### Fixed
 - Text in Persian, Arabic or Hebrew reads right to left, mixed with English words in the right order: each line of the day view, the notes list, search and quick add follows its first letter, and the editor follows the language most of the text is written in ([#7](https://github.com/brvier/PlaneTxt/issues/7))

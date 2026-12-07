@@ -1,0 +1,1456 @@
+{
+  "@@locale": "en",
+  "commonCancel": "Cancel",
+  "@commonCancel": {
+    "description": "Button that closes a dialog without doing anything"
+  },
+  "commonSave": "Save",
+  "@commonSave": {
+    "description": "Button that saves"
+  },
+  "commonDelete": "Delete",
+  "@commonDelete": {
+    "description": "Button or menu item that deletes"
+  },
+  "commonRename": "Rename",
+  "@commonRename": {
+    "description": "Button or menu item that renames"
+  },
+  "commonShare": "Share",
+  "@commonShare": {
+    "description": "Menu item that shares through the system share sheet"
+  },
+  "commonArchive": "Archive",
+  "@commonArchive": {
+    "description": "Menu item that moves a note to the archives folder"
+  },
+  "commonRetry": "Retry",
+  "@commonRetry": {
+    "description": "Button that tries a failed action again"
+  },
+  "commonDismiss": "Dismiss",
+  "@commonDismiss": {
+    "description": "Button that hides a message"
+  },
+  "commonOk": "OK",
+  "@commonOk": {
+    "description": "Button that acknowledges a message"
+  },
+  "commonClose": "Close",
+  "@commonClose": {
+    "description": "Button that closes a dialog or screen"
+  },
+  "commonUndo": "Undo",
+  "@commonUndo": {
+    "description": "Snack bar action that reverts what was just done"
+  },
+  "commonError": "Error",
+  "@commonError": {
+    "description": "Title of an error dialog"
+  },
+  "prefsDebugToolsShown": "Debug tools shown at the bottom",
+  "@prefsDebugToolsShown": {
+    "description": "Snack bar after a long press on the version revealed the debug tools"
+  },
+  "prefsDebugToolsHidden": "Debug tools hidden",
+  "@prefsDebugToolsHidden": {
+    "description": "Snack bar after a long press on the version hid the debug tools"
+  },
+  "prefsSectionAppearance": "Appearance",
+  "@prefsSectionAppearance": {
+    "description": "Title of the settings section about colors and themes"
+  },
+  "prefsSectionReminders": "Reminders",
+  "@prefsSectionReminders": {
+    "description": "Title of the settings section about event reminders"
+  },
+  "prefsSectionStorage": "Storage",
+  "@prefsSectionStorage": {
+    "description": "Title of the settings section about the storage folder"
+  },
+  "prefsSectionDailyFiles": "Daily Files",
+  "@prefsSectionDailyFiles": {
+    "description": "Title of the settings section about the files of the days"
+  },
+  "prefsSectionHeaders": "Header Preferences",
+  "@prefsSectionHeaders": {
+    "description": "Title of the settings section about the headers where todos, events and logs are inserted"
+  },
+  "prefsSectionWidgetHealth": "Widget Health",
+  "@prefsSectionWidgetHealth": {
+    "description": "Title of the settings section that checks the home screen widget (Android)"
+  },
+  "prefsSectionAbout": "About",
+  "@prefsSectionAbout": {
+    "description": "Title of the settings section with the version and app information"
+  },
+  "prefsWidgetDarkTheme": "Widget Dark Theme",
+  "@prefsWidgetDarkTheme": {
+    "description": "Settings switch title: dark theme for the home screen widget"
+  },
+  "prefsWidgetDarkThemeSubtitle": "Use dark theme for home screen widget",
+  "@prefsWidgetDarkThemeSubtitle": {
+    "description": "Subtitle of the widget dark theme switch"
+  },
+  "prefsWidgetTransparency": "Widget Transparency",
+  "@prefsWidgetTransparency": {
+    "description": "Settings tile title: opacity of the home screen widget"
+  },
+  "prefsWidgetOpacity": "{percent}% opaque",
+  "@prefsWidgetOpacity": {
+    "description": "Subtitle of the widget transparency tile",
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "example": "80"
+      }
+    }
+  },
+  "prefsPercent": "{percent}%",
+  "@prefsPercent": {
+    "description": "Label of the widget transparency slider",
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "example": "80"
+      }
+    }
+  },
+  "prefsWidgetTextSize": "Widget Text Size",
+  "@prefsWidgetTextSize": {
+    "description": "Settings tile title: text size of the home screen widget"
+  },
+  "prefsDailyTemplateTitle": "Daily File Template",
+  "@prefsDailyTemplateTitle": {
+    "description": "Settings tile and dialog title: template of new daily files"
+  },
+  "prefsDailyTemplateNone": "No template set",
+  "@prefsDailyTemplateNone": {
+    "description": "Subtitle of the daily file template tile when it is empty"
+  },
+  "prefsDailyTemplateSet": "Template configured",
+  "@prefsDailyTemplateSet": {
+    "description": "Subtitle of the daily file template tile when one is set"
+  },
+  "prefsDailyTemplateDescription": "Set a template that will be used when creating new daily files. You can use Markdown syntax.",
+  "@prefsDailyTemplateDescription": {
+    "description": "Explanation in the daily file template dialog"
+  },
+  "prefsDailyFileNameTitle": "Daily File Name",
+  "@prefsDailyFileNameTitle": {
+    "description": "Settings tile and dialog title: name template of the daily files"
+  },
+  "prefsDailyFileNameDescription": "Name the file of each day. Use YYYY for the year, MM for the month and DD for the day; anything else is kept as written.",
+  "@prefsDailyFileNameDescription": {
+    "description": "Explanation in the daily file name dialog; YYYY, MM and DD are placeholders the user types as is"
+  },
+  "prefsDailyFileNameLabel": "Name Template",
+  "@prefsDailyFileNameLabel": {
+    "description": "Label of the text field holding the daily file name template"
+  },
+  "prefsDailyFileNameToday": "Today: {fileName}",
+  "@prefsDailyFileNameToday": {
+    "description": "Helper under the daily file name field: the name today would get",
+    "placeholders": {
+      "fileName": {
+        "type": "String",
+        "example": "20241228.md"
+      }
+    }
+  },
+  "prefsDailyFileNameNote": "The days that already have a file keep it: only the days written from now on take the new name.",
+  "@prefsDailyFileNameNote": {
+    "description": "Note at the bottom of the daily file name dialog"
+  },
+  "prefsVersion": "Version",
+  "@prefsVersion": {
+    "description": "Settings tile title showing the app version"
+  },
+  "prefsVersionUnknown": "Unknown",
+  "@prefsVersionUnknown": {
+    "description": "Version shown when it cannot be read"
+  },
+  "prefsAboutTitle": "About PlaneTxt",
+  "@prefsAboutTitle": {
+    "description": "Settings tile that opens the about dialog"
+  },
+  "prefsAboutSubtitle": "A future proof opinionated software to manage your life in plaintext",
+  "@prefsAboutSubtitle": {
+    "description": "Subtitle of the About PlaneTxt tile"
+  },
+  "prefsAboutDescription": "A future proof opinionated software written with Flutter to manage your life in plaintext: todo, agenda, journal and notes.",
+  "@prefsAboutDescription": {
+    "description": "First paragraph of the about dialog"
+  },
+  "prefsAboutApproach": "By using a more structured yet flexible approach with dailies Markdown files instead of a calendar.txt and todo.txt, PlaneTxt provides a more efficient, scalable, and user-friendly experience.",
+  "@prefsAboutApproach": {
+    "description": "Second paragraph of the about dialog"
+  },
+  "themeModeTitle": "Theme Mode",
+  "@themeModeTitle": {
+    "description": "Settings tile title: light, dark or system theme"
+  },
+  "themeModeSystem": "System",
+  "@themeModeSystem": {
+    "description": "Theme mode that follows the system"
+  },
+  "themeModeLight": "Light",
+  "@themeModeLight": {
+    "description": "Light theme mode"
+  },
+  "themeModeDark": "Dark",
+  "@themeModeDark": {
+    "description": "Dark theme mode"
+  },
+  "themeModeDialogTitle": "Choose Theme",
+  "@themeModeDialogTitle": {
+    "description": "Title of the dialog choosing the theme mode"
+  },
+  "themeModeSystemDescription": "Follow system setting",
+  "@themeModeSystemDescription": {
+    "description": "Subtitle of the System choice in the theme mode dialog"
+  },
+  "themeModeLightDescription": "Always use light theme",
+  "@themeModeLightDescription": {
+    "description": "Subtitle of the Light choice in the theme mode dialog"
+  },
+  "themeModeDarkDescription": "Always use dark theme",
+  "@themeModeDarkDescription": {
+    "description": "Subtitle of the Dark choice in the theme mode dialog"
+  },
+  "themeColorTitle": "Color Theme",
+  "@themeColorTitle": {
+    "description": "Settings tile title: color palette of the app"
+  },
+  "themeColorDialogTitle": "Choose Color Theme",
+  "@themeColorDialogTitle": {
+    "description": "Title of the dialog choosing the color palette"
+  },
+  "themeDescriptionGruvbox": "Retro groove color scheme",
+  "@themeDescriptionGruvbox": {
+    "description": "Description of the Gruvbox color theme"
+  },
+  "themeDescriptionNord": "Arctic, north-bluish color palette",
+  "@themeDescriptionNord": {
+    "description": "Description of the Nord color theme"
+  },
+  "themeDescriptionAdwaita": "GNOME default theme",
+  "@themeDescriptionAdwaita": {
+    "description": "Description of the Adwaita color theme"
+  },
+  "themeDescriptionMonokai": "Classic monokai color scheme",
+  "@themeDescriptionMonokai": {
+    "description": "Description of the Monokai color theme"
+  },
+  "themeDescriptionEverforest": "Comfortable and pleasant color scheme",
+  "@themeDescriptionEverforest": {
+    "description": "Description of the Everforest color theme"
+  },
+  "headersTodoTitle": "Todo Header Pattern",
+  "@headersTodoTitle": {
+    "description": "Settings tile and dialog title: regex of the header where todos are inserted"
+  },
+  "headersTodoDescription": "Set a regex pattern to match the header where todos should be inserted.",
+  "@headersTodoDescription": {
+    "description": "Explanation in the todo header pattern dialog"
+  },
+  "headersTodoExample": "Matches \"# Todos\", \"## Tasks\", \"# ✅ Todos\", etc.",
+  "@headersTodoExample": {
+    "description": "Explains the example todo header regex; the quoted headers are file content, keep them as is"
+  },
+  "headersEventTitle": "Event Header Pattern",
+  "@headersEventTitle": {
+    "description": "Settings tile and dialog title: regex of the header where events are inserted"
+  },
+  "headersEventDescription": "Set a regex pattern to match the header where events should be inserted.",
+  "@headersEventDescription": {
+    "description": "Explanation in the event header pattern dialog"
+  },
+  "headersEventExample": "Matches \"# Events\", \"## Events\", \"# 📅 Events\", etc.",
+  "@headersEventExample": {
+    "description": "Explains the example event header regex; the quoted headers are file content, keep them as is"
+  },
+  "headersLogTitle": "Log Header Pattern",
+  "@headersLogTitle": {
+    "description": "Settings tile and dialog title: regex of the header where log entries are inserted"
+  },
+  "headersLogDescription": "Set a regex pattern to match the header where log entries should be inserted.",
+  "@headersLogDescription": {
+    "description": "Explanation in the log header pattern dialog"
+  },
+  "headersLogExample": "Matches \"# Logs\", \"## Journal\", \"# 📝 Logs\", etc.",
+  "@headersLogExample": {
+    "description": "Explains the example log header regex; the quoted headers are file content, keep them as is"
+  },
+  "headersNoPattern": "No pattern set",
+  "@headersNoPattern": {
+    "description": "Subtitle of a header pattern tile when no regex is set"
+  },
+  "headersPattern": "Pattern: {regex}",
+  "@headersPattern": {
+    "description": "Subtitle of a header pattern tile showing its regex",
+    "placeholders": {
+      "regex": {
+        "type": "String",
+        "example": "^#{1,2}\\s+.*Events?"
+      }
+    }
+  },
+  "headersExamplePatterns": "Example patterns:",
+  "@headersExamplePatterns": {
+    "description": "Heading above the example regex in the header pattern dialog"
+  },
+  "headersRegexLabel": "Regex Pattern",
+  "@headersRegexLabel": {
+    "description": "Label of the regex text field"
+  },
+  "headersRegexHelper": "Use regex syntax. ^ matches start of line.",
+  "@headersRegexHelper": {
+    "description": "Helper under the regex text field"
+  },
+  "headersSaved": "Pattern saved successfully",
+  "@headersSaved": {
+    "description": "Snack bar after a header pattern was saved"
+  },
+  "headersInvalid": "Invalid regex pattern: {error}",
+  "@headersInvalid": {
+    "description": "Snack bar when the typed regex does not compile",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "FormatException: Unterminated group"
+      }
+    }
+  },
+  "remindersTitle": "Event reminders",
+  "@remindersTitle": {
+    "description": "Settings tile and dialog title: delay of the event reminders"
+  },
+  "remindersOff": "Off",
+  "@remindersOff": {
+    "description": "Reminder choice: no reminders at all"
+  },
+  "remindersAtStart": "When the event starts",
+  "@remindersAtStart": {
+    "description": "Reminder choice: remind when the event starts"
+  },
+  "remindersOneHourBefore": "1 hour before",
+  "@remindersOneHourBefore": {
+    "description": "Reminder choice: remind one hour before the event"
+  },
+  "remindersMinutesBefore": "{minutes, plural, =1{1 minute before} other{{minutes} minutes before}}",
+  "@remindersMinutesBefore": {
+    "description": "Reminder choice: remind some minutes before the event",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "storageLocationTitle": "Storage Location",
+  "@storageLocationTitle": {
+    "description": "Settings tile title: the folder holding the files"
+  },
+  "storageDefaultDisplay": "Default (App Documents/Org)",
+  "@storageDefaultDisplay": {
+    "description": "Subtitle of the storage tile when the default folder is used"
+  },
+  "storageResetTooltip": "Reset to default",
+  "@storageResetTooltip": {
+    "description": "Tooltip of the button that goes back to the default storage folder"
+  },
+  "storageChooseTitle": "Choose Storage Location",
+  "@storageChooseTitle": {
+    "description": "Title of the dialog choosing the storage folder"
+  },
+  "storageChoosePrompt": "Select where you want to store your PlaneTxt files:",
+  "@storageChoosePrompt": {
+    "description": "First line of the storage folder dialog"
+  },
+  "storageChooseHintAndroid": "Pick a folder synced by Syncthing, Dropbox, etc. to access your files from other devices. No special permission is required.",
+  "@storageChooseHintAndroid": {
+    "description": "Hint in the storage folder dialog on Android"
+  },
+  "storageChooseHintOther": "Pick any folder to share your files with other tools.",
+  "@storageChooseHintOther": {
+    "description": "Hint in the storage folder dialog on desktop and iOS"
+  },
+  "storageDefaultTitle": "Default Location",
+  "@storageDefaultTitle": {
+    "description": "Choice of the default storage folder"
+  },
+  "storageDefaultDescriptionAndroid": "Private to PlaneTxt: sync apps cannot see it, and uninstalling the app deletes it",
+  "@storageDefaultDescriptionAndroid": {
+    "description": "What the default storage folder means on Android"
+  },
+  "storageDefaultDescriptionOther": "The Org folder in your Documents",
+  "@storageDefaultDescriptionOther": {
+    "description": "What the default storage folder means on desktop and iOS"
+  },
+  "storageCustomTitle": "Custom Folder",
+  "@storageCustomTitle": {
+    "description": "Choice of a storage folder picked by the user"
+  },
+  "storageCustomSubtitle": "Choose a folder (e.g. a synced one)",
+  "@storageCustomSubtitle": {
+    "description": "Subtitle of the custom storage folder choice"
+  },
+  "storageCannotWrite": "Cannot write to {path}: {error}\nThe storage location was not changed.",
+  "@storageCannotWrite": {
+    "description": "Snack bar when the picked folder is not writable",
+    "placeholders": {
+      "path": {
+        "type": "String",
+        "example": "/home/me/Notes"
+      },
+      "error": {
+        "type": "String",
+        "example": "Permission denied"
+      }
+    }
+  },
+  "storageChanged": "Storage location changed to: {location}",
+  "@storageChanged": {
+    "description": "Snack bar after the storage folder changed",
+    "placeholders": {
+      "location": {
+        "type": "String",
+        "example": "Syncthing/Org"
+      }
+    }
+  },
+  "storagePickError": "Error selecting folder: {error}",
+  "@storagePickError": {
+    "description": "Snack bar when picking a folder failed",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "PlatformException"
+      }
+    }
+  },
+  "storageResetTitle": "Reset Storage Location",
+  "@storageResetTitle": {
+    "description": "Title of the dialog going back to the default storage folder"
+  },
+  "storageResetConfirm": "Are you sure you want to reset the storage location to the default folder?",
+  "@storageResetConfirm": {
+    "description": "Question of the reset storage dialog"
+  },
+  "storageResetButton": "Reset",
+  "@storageResetButton": {
+    "description": "Button that goes back to the default storage folder"
+  },
+  "storageResetDone": "Storage location reset to default",
+  "@storageResetDone": {
+    "description": "Snack bar after going back to the default storage folder"
+  },
+  "notesSearchHint": "Search notes...",
+  "@notesSearchHint": {
+    "description": "Hint of the search field above the notes list"
+  },
+  "notesAddButton": "Add Note",
+  "@notesAddButton": {
+    "description": "Button below the notes list that creates a note"
+  },
+  "notesEmpty": "No notes yet",
+  "@notesEmpty": {
+    "description": "Notes list when there is no note at all"
+  },
+  "notesNoneFound": "No notes found",
+  "@notesNoneFound": {
+    "description": "Notes list when no note matches the search"
+  },
+  "notesEmptyHint": "Tap the + button to create your first note",
+  "@notesEmptyHint": {
+    "description": "Hint below 'No notes yet'"
+  },
+  "notesNoneFoundHint": "Try a different search term",
+  "@notesNoneFoundHint": {
+    "description": "Hint below 'No notes found'"
+  },
+  "notesCopiedToClipboard": "\"{name}\" copied to the clipboard",
+  "@notesCopiedToClipboard": {
+    "description": "Snack bar after a note was shared by copying it (outside Android)",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Groceries"
+      }
+    }
+  },
+  "notesShareFailed": "Could not share: {error}",
+  "@notesShareFailed": {
+    "description": "Snack bar when sharing a note failed",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "PlatformException"
+      }
+    }
+  },
+  "notesMovedTo": "\"{name}\" moved to {path}",
+  "@notesMovedTo": {
+    "description": "Snack bar after a note was archived",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Groceries"
+      },
+      "path": {
+        "type": "String",
+        "example": "Archives/Groceries.md"
+      }
+    }
+  },
+  "notesRestoreFailed": "Could not restore: {error}",
+  "@notesRestoreFailed": {
+    "description": "Snack bar when undoing an archive failed",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "FileSystemException"
+      }
+    }
+  },
+  "notesArchiveFailed": "Could not archive: {error}",
+  "@notesArchiveFailed": {
+    "description": "Snack bar when archiving a note failed",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "FileSystemException"
+      }
+    }
+  },
+  "notesDeleteTitle": "Delete Note",
+  "@notesDeleteTitle": {
+    "description": "Title of the dialog that confirms deleting a note"
+  },
+  "notesDeleteConfirm": "Are you sure you want to delete \"{name}\"?",
+  "@notesDeleteConfirm": {
+    "description": "Text of the dialog that confirms deleting a note",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Groceries"
+      }
+    }
+  },
+  "notesUnreadable": "\"{name}\" could not be read (is it valid UTF-8 text?). It was left untouched.",
+  "@notesUnreadable": {
+    "description": "Snack bar when a note's file could not be read before opening it",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Groceries"
+      }
+    }
+  },
+  "notesNoLongerExists": "\"{name}\" no longer exists",
+  "@notesNoLongerExists": {
+    "description": "Snack bar when the note to open was deleted meanwhile",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Groceries"
+      }
+    }
+  },
+  "notesAddTitle": "Add Note",
+  "@notesAddTitle": {
+    "description": "Title of the dialog that creates a note"
+  },
+  "notesNameLabel": "Note Name",
+  "@notesNameLabel": {
+    "description": "Label of the note name field, when creating or renaming a note"
+  },
+  "notesNameHint": "Enter note name",
+  "@notesNameHint": {
+    "description": "Hint of the note name field when creating a note"
+  },
+  "notesFolderLabel": "Folder (optional)",
+  "@notesFolderLabel": {
+    "description": "Label of the folder field when creating a note"
+  },
+  "notesFolderHint": "e.g., Work, Personal",
+  "@notesFolderHint": {
+    "description": "Hint of the folder field when creating a note: example folder names"
+  },
+  "notesCreate": "Create",
+  "@notesCreate": {
+    "description": "Button that creates the note"
+  },
+  "notesAlreadyExists": "A note with this name already exists",
+  "@notesAlreadyExists": {
+    "description": "Error under the name field: the note exists already"
+  },
+  "notesCreateFailed": "Could not create the note: {error}",
+  "@notesCreateFailed": {
+    "description": "Error under the name field when creating the note failed",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "FileSystemException"
+      }
+    }
+  },
+  "notesRenameTitle": "Rename Note",
+  "@notesRenameTitle": {
+    "description": "Title of the dialog that renames a note"
+  },
+  "notesRenamed": "Note renamed to \"{name}\"",
+  "@notesRenamed": {
+    "description": "Snack bar after a note was renamed",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Groceries"
+      }
+    }
+  },
+  "notesRenameFailed": "Failed to rename note. A file with that name may already exist.",
+  "@notesRenameFailed": {
+    "description": "Snack bar when renaming a note failed"
+  },
+  "noteItemEmpty": "Empty note",
+  "@noteItemEmpty": {
+    "description": "Preview of a note that has no text"
+  },
+  "editorNoteHint": "Write your note here...\n\nYou can use Markdown syntax:\n# Header\n**bold** *italic*\n- bullet list\n1. numbered list\n- [ ] todo item",
+  "@editorNoteHint": {
+    "description": "Hint of the empty note editor. Keep the Markdown markers (#, **, *, -, 1., - [ ]) as they are; translate only the words."
+  },
+  "editorNoteSaved": "Note saved",
+  "@editorNoteSaved": {
+    "description": "Snack bar after the note editor's Save button"
+  },
+  "editorDailyTitle": "Daily Notes - {date}",
+  "@editorDailyTitle": {
+    "description": "Title of the full-screen editor of a day's file",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "28/12/2024"
+      }
+    }
+  },
+  "editorDailyHint": "Write your daily notes here...\n\nYou can use Markdown syntax:\n# Header\n- @09:30 event\n- [ ] todo item\n**bold** *italic*\n- bullet list\n1. numbered list",
+  "@editorDailyHint": {
+    "description": "Hint of the empty full-screen editor of a day's file. Keep the Markdown markers (#, - @09:30, - [ ], **, *, -, 1.) as they are; translate only the words."
+  },
+  "editorDailySaved": "Daily notes saved",
+  "@editorDailySaved": {
+    "description": "Snack bar after the day editor's Save button"
+  },
+  "editorAutosaveFailed": "Autosave failed: {error}",
+  "@editorAutosaveFailed": {
+    "description": "Snack bar when saving automatically while typing failed",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "FileSystemException"
+      }
+    }
+  },
+  "editorSaveFailed": "Save failed: {error}",
+  "@editorSaveFailed": {
+    "description": "Snack bar when the Save button failed",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "FileSystemException"
+      }
+    }
+  },
+  "editorSaveCopyFailed": "Could not save your version: {error}",
+  "@editorSaveCopyFailed": {
+    "description": "Snack bar when 'Keep both' could not save the editor's text as a copy",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "FileSystemException"
+      }
+    }
+  },
+  "editorBold": "Bold",
+  "@editorBold": {
+    "description": "Editor toolbar tooltip: makes the selection bold"
+  },
+  "editorItalic": "Italic",
+  "@editorItalic": {
+    "description": "Editor toolbar tooltip: makes the selection italic"
+  },
+  "editorHeader": "Header",
+  "@editorHeader": {
+    "description": "Editor toolbar tooltip: turns the line into a Markdown header"
+  },
+  "editorBulletList": "Bullet List",
+  "@editorBulletList": {
+    "description": "Editor toolbar tooltip: starts a bullet list item"
+  },
+  "editorNumberedList": "Numbered List",
+  "@editorNumberedList": {
+    "description": "Editor toolbar tooltip: starts a numbered list item"
+  },
+  "editorToggleTodo": "Toggle Todo",
+  "@editorToggleTodo": {
+    "description": "Editor toolbar tooltip: checks or unchecks the line's todo, or makes the line a todo"
+  },
+  "editorTodoItem": "Todo Item",
+  "@editorTodoItem": {
+    "description": "Editor toolbar tooltip: starts the line with an unchecked todo"
+  },
+  "editorInsertTime": "Insert Time",
+  "@editorInsertTime": {
+    "description": "Editor toolbar tooltip and title of the dialog that inserts an @HH:MM time"
+  },
+  "editorCode": "Code",
+  "@editorCode": {
+    "description": "Editor toolbar tooltip: wraps the selection in inline code"
+  },
+  "editorContentSaved": "Content saved",
+  "@editorContentSaved": {
+    "description": "Default snack bar after the editor's Save button"
+  },
+  "editorSelectTime": "Select time:",
+  "@editorSelectTime": {
+    "description": "Text above the time button in the Insert Time dialog"
+  },
+  "editorTimePreview": "Preview: {inserted}",
+  "@editorTimePreview": {
+    "description": "What the Insert Time dialog will insert",
+    "placeholders": {
+      "inserted": {
+        "type": "String",
+        "example": "@09:30"
+      }
+    }
+  },
+  "editorInsert": "Insert",
+  "@editorInsert": {
+    "description": "Button of the Insert Time dialog"
+  },
+  "editorConflictTitle": "File changed outside PlaneTxt",
+  "@editorConflictTitle": {
+    "description": "Title of the dialog shown when the edited file changed on disk"
+  },
+  "editorConflictDeleted": "Another app or a sync tool deleted this file while you were editing it.",
+  "@editorConflictDeleted": {
+    "description": "Conflict dialog text when the edited file was deleted on disk"
+  },
+  "editorConflictChanged": "Another app or a sync tool changed this file while you were editing it.",
+  "@editorConflictChanged": {
+    "description": "Conflict dialog text when the edited file changed on disk"
+  },
+  "editorConflictKeepBothHint": "\"Keep both\" saves your version as a separate note.",
+  "@editorConflictKeepBothHint": {
+    "description": "Conflict dialog text explaining the 'Keep both' button; quote that button's label"
+  },
+  "editorConflictDiscardMine": "Discard mine",
+  "@editorConflictDiscardMine": {
+    "description": "Conflict dialog button (file deleted on disk): drops the editor's version"
+  },
+  "editorConflictLoadTheirs": "Load theirs",
+  "@editorConflictLoadTheirs": {
+    "description": "Conflict dialog button: replaces the editor's text with the version on disk"
+  },
+  "editorConflictKeepBoth": "Keep both",
+  "@editorConflictKeepBoth": {
+    "description": "Conflict dialog button: saves the editor's text as a copy, then loads the version on disk"
+  },
+  "editorConflictRecreateWithMine": "Recreate with mine",
+  "@editorConflictRecreateWithMine": {
+    "description": "Conflict dialog button (file deleted on disk): writes the file again with the editor's version"
+  },
+  "editorConflictKeepMine": "Keep mine",
+  "@editorConflictKeepMine": {
+    "description": "Conflict dialog button: overwrites the version on disk with the editor's"
+  },
+  "searchHint": "Search days and notes",
+  "@searchHint": {
+    "description": "Hint of the search screen's field"
+  },
+  "searchPrompt": "Type to search",
+  "@searchPrompt": {
+    "description": "Search screen before two letters were typed"
+  },
+  "searchNoResults": "No results",
+  "@searchNoResults": {
+    "description": "Search screen when nothing matches"
+  },
+  "markdownOpenFailed": "Could not open {link}",
+  "@markdownOpenFailed": {
+    "description": "Snack bar when no app could open a link tapped in rendered Markdown",
+    "placeholders": {
+      "link": {
+        "type": "String",
+        "example": "https://example.com"
+      }
+    }
+  },
+  "conflictTitle": "Sync conflicts",
+  "@conflictTitle": {
+    "description": "Title of the screen listing the files with two conflicting versions"
+  },
+  "conflictNoneLeft": "No conflicting versions left.",
+  "@conflictNoneLeft": {
+    "description": "Shown on the conflicts screen once every conflict is resolved"
+  },
+  "conflictHeader": "{count, plural, =1{One file changed in two places at once. Open it to compare both versions and keep what you need.} other{{count} files changed in two places at once. Open one to compare both versions and keep what you need.}}",
+  "@conflictHeader": {
+    "description": "Explanation above the list of conflicting files",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "conflictUnreadable": "This copy can't be read: {error}",
+  "@conflictUnreadable": {
+    "description": "Shown when a conflict copy cannot be read",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "FileSystemException"
+      }
+    }
+  },
+  "conflictCurrentGone": "The file this copy was made from is gone. Keep the copy to put it back, or drop it.",
+  "@conflictCurrentGone": {
+    "description": "Conflict detail, when the original file no longer exists"
+  },
+  "conflictSameText": "Both versions hold the same text, so the copy can be dropped.",
+  "@conflictSameText": {
+    "description": "Conflict detail, when both versions are identical"
+  },
+  "conflictDiffLegend": "Lines only in the copy are marked +, lines only in the current file are marked -.",
+  "@conflictDiffLegend": {
+    "description": "Legend of the line comparison between the two versions"
+  },
+  "conflictCurrentFile": "Current file",
+  "@conflictCurrentFile": {
+    "description": "Label of the current version of a conflicting file"
+  },
+  "conflictCopy": "Copy",
+  "@conflictCopy": {
+    "description": "Label of the conflict copy (the second version) of a file"
+  },
+  "conflictKeepBoth": "Keep both",
+  "@conflictKeepBoth": {
+    "description": "Button that keeps both versions of a conflicting file"
+  },
+  "conflictDropCopy": "Drop the copy",
+  "@conflictDropCopy": {
+    "description": "Button that deletes a conflict copy whose original file is gone"
+  },
+  "conflictKeepCurrent": "Keep the current file",
+  "@conflictKeepCurrent": {
+    "description": "Button that keeps the current version and deletes the copy"
+  },
+  "conflictKeepCopy": "Keep the copy",
+  "@conflictKeepCopy": {
+    "description": "Button that replaces the current file by the copy"
+  },
+  "conflictCopyDeleted": "Copy deleted",
+  "@conflictCopyDeleted": {
+    "description": "Snack bar after the conflict copy was deleted"
+  },
+  "conflictCopyKeptAs": "Copy kept as {path}",
+  "@conflictCopyKeptAs": {
+    "description": "Snack bar after the conflict copy was kept under a file path",
+    "placeholders": {
+      "path": {
+        "type": "String",
+        "example": "dailies/20261011.md"
+      }
+    }
+  },
+  "conflictCannotResolve": "The conflict can't be resolved: {error}",
+  "@conflictCannotResolve": {
+    "description": "Snack bar when resolving a conflict failed",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "FileSystemException"
+      }
+    }
+  },
+  "mainNavCalendar": "Calendar",
+  "@mainNavCalendar": {
+    "description": "Bottom navigation tab: the calendar"
+  },
+  "mainNavNotes": "Notes",
+  "@mainNavNotes": {
+    "description": "Bottom navigation tab: the notes"
+  },
+  "mainNavSettings": "Settings",
+  "@mainNavSettings": {
+    "description": "Bottom navigation tab: the settings"
+  },
+  "mainStorageChoiceTitle": "Where should your files live?",
+  "@mainStorageChoiceTitle": {
+    "description": "Title of the dialog offering a storage folder on first launch"
+  },
+  "mainStorageChoiceBody": "PlaneTxt keeps your days and notes as plain Markdown files.\n\nPick a folder shared by a sync app (Syncthing, Dropbox, ...) to reach them from your other devices. By default they stay private to PlaneTxt: sync apps cannot see them, and uninstalling the app deletes them.\n\nYou can change this later in Settings.",
+  "@mainStorageChoiceBody": {
+    "description": "Text of the dialog offering a storage folder on first launch"
+  },
+  "mainKeepDefault": "Keep default",
+  "@mainKeepDefault": {
+    "description": "Button that keeps the app's private storage folder"
+  },
+  "mainChooseFolder": "Choose a folder",
+  "@mainChooseFolder": {
+    "description": "Button that opens the folder picker for the storage folder"
+  },
+  "mainStorageLost": "Your storage folder can't be reached (deleted, moved, or access revoked). Until you select it again, changes are saved to the app's private folder and won't sync.",
+  "@mainStorageLost": {
+    "description": "Banner shown while the storage folder is unreachable"
+  },
+  "mainLater": "Later",
+  "@mainLater": {
+    "description": "Banner button that hides the storage folder warning for now"
+  },
+  "mainSelectFolder": "Select folder",
+  "@mainSelectFolder": {
+    "description": "Banner button that opens the folder picker again"
+  },
+  "mainConflictCount": "{count, plural, =1{A file has two conflicting versions.} other{{count} files have two conflicting versions.}}",
+  "@mainConflictCount": {
+    "description": "Banner announcing sync conflicts",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mainResolve": "Resolve",
+  "@mainResolve": {
+    "description": "Banner button that opens the sync conflicts screen"
+  },
+  "mainBuildingCache": "Building cache...",
+  "@mainBuildingCache": {
+    "description": "Banner shown while the app reads every file, total not known yet"
+  },
+  "mainBuildingCacheProgress": "{total, plural, =1{Building cache... {done}/{total} file} other{Building cache... {done}/{total} files}}",
+  "@mainBuildingCacheProgress": {
+    "description": "Banner shown while the app reads every file",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarToday": "Today",
+  "@calendarToday": {
+    "description": "Button that goes back to today in the calendar"
+  },
+  "calendarSearchTooltip": "Search days and notes",
+  "@calendarSearchTooltip": {
+    "description": "Tooltip of the search button"
+  },
+  "calendarQuickAddTooltip": "Quick add event or todo",
+  "@calendarQuickAddTooltip": {
+    "description": "Tooltip of the quick add button"
+  },
+  "calendarEditTooltip": "Edit daily notes",
+  "@calendarEditTooltip": {
+    "description": "Tooltip of the button that opens the day in the editor"
+  },
+  "calendarMoreTooltip": "More",
+  "@calendarMoreTooltip": {
+    "description": "Tooltip of the menu with more actions on the day"
+  },
+  "calendarCarryOverMenu": "Carry over undone todos",
+  "@calendarCarryOverMenu": {
+    "description": "Menu item that copies or moves undone todos of previous days to this one"
+  },
+  "calendarWeekReviewMenu": "Week review",
+  "@calendarWeekReviewMenu": {
+    "description": "Menu item that opens the week review"
+  },
+  "calendarUndoneOn": "{count, plural, =1{1 todo left undone on {day}} other{{count} todos left undone on {day}}}",
+  "@calendarUndoneOn": {
+    "description": "Prompt offering to carry over the todos left undone on a previous day",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "day": {
+        "type": "String",
+        "example": "Fri 15 Oct"
+      }
+    }
+  },
+  "calendarCarryOver": "Carry over",
+  "@calendarCarryOver": {
+    "description": "Button that opens the carry-over dialog from the prompt"
+  },
+  "calendarNothingToday": "Nothing planned yet today",
+  "@calendarNothingToday": {
+    "description": "Shown when today has no file yet"
+  },
+  "calendarNothingThisDay": "Nothing for this day",
+  "@calendarNothingThisDay": {
+    "description": "Shown when a day other than today has no file"
+  },
+  "calendarStartDay": "Start the day",
+  "@calendarStartDay": {
+    "description": "Button that opens the editor on today's empty day"
+  },
+  "calendarWriteDay": "Write this day",
+  "@calendarWriteDay": {
+    "description": "Button that opens the editor on another empty day"
+  },
+  "calendarQuickAdd": "Quick add",
+  "@calendarQuickAdd": {
+    "description": "Button that opens the quick add dialog on an empty day"
+  },
+  "calendarSaveFailed": "Could not save: {error}",
+  "@calendarSaveFailed": {
+    "description": "Snack bar when the day could not be saved",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "FileSystemException"
+      }
+    }
+  },
+  "calendarReadFailed": "This day's file could not be read (is it valid UTF-8 text?). It was left untouched.",
+  "@calendarReadFailed": {
+    "description": "Snack bar when the day's file could not be read"
+  },
+  "calendarNoUndoneTodos": "No undone todos found in previous days",
+  "@calendarNoUndoneTodos": {
+    "description": "Snack bar when there is nothing to carry over"
+  },
+  "calendarTodosMoved": "{count, plural, =1{Moved 1 todo to {date}} other{Moved {count} todos to {date}}}",
+  "@calendarTodosMoved": {
+    "description": "Snack bar after todos were moved to a day",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String",
+        "example": "15/10/2026"
+      }
+    }
+  },
+  "calendarTodosCopied": "{count, plural, =1{Copied 1 todo to {date}} other{Copied {count} todos to {date}}}",
+  "@calendarTodosCopied": {
+    "description": "Snack bar after todos were copied to a day",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String",
+        "example": "15/10/2026"
+      }
+    }
+  },
+  "quickAddTitle": "Quick Add",
+  "@quickAddTitle": {
+    "description": "Title of the quick add dialog"
+  },
+  "quickAddAddingTo": "Adding to {date}",
+  "@quickAddAddingTo": {
+    "description": "Subtitle of the quick add dialog: the day the line goes to",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Oct 15, 2026"
+      }
+    }
+  },
+  "quickAddEvent": "Event",
+  "@quickAddEvent": {
+    "description": "Quick add choice: an event at a time"
+  },
+  "quickAddTodo": "Todo",
+  "@quickAddTodo": {
+    "description": "Quick add choice: a todo"
+  },
+  "quickAddLog": "Log",
+  "@quickAddLog": {
+    "description": "Quick add choice: a timestamped line of the day's log"
+  },
+  "quickAddNote": "Note",
+  "@quickAddNote": {
+    "description": "Quick add choice: a new note (shared text only)"
+  },
+  "quickAddTitleHint": "Enter title...",
+  "@quickAddTitleHint": {
+    "description": "Hint of the quick add text field"
+  },
+  "quickAddAddEvent": "Add Event",
+  "@quickAddAddEvent": {
+    "description": "Quick add button for an event"
+  },
+  "quickAddAddTodo": "Add Todo",
+  "@quickAddAddTodo": {
+    "description": "Quick add button for a todo"
+  },
+  "quickAddAddLog": "Add Log",
+  "@quickAddAddLog": {
+    "description": "Quick add button for a log line"
+  },
+  "quickAddSaveNote": "Save Note",
+  "@quickAddSaveNote": {
+    "description": "Quick add button for a note"
+  },
+  "quickAddTitleRequired": "Please enter a title",
+  "@quickAddTitleRequired": {
+    "description": "Snack bar when the quick add text is empty"
+  },
+  "quickAddEventAdded": "Event added",
+  "@quickAddEventAdded": {
+    "description": "Snack bar after an event was added"
+  },
+  "quickAddTodoAdded": "Todo added",
+  "@quickAddTodoAdded": {
+    "description": "Snack bar after a todo was added"
+  },
+  "quickAddLogAdded": "Log added",
+  "@quickAddLogAdded": {
+    "description": "Snack bar after a log line was added"
+  },
+  "quickAddNoteSaved": "Note saved",
+  "@quickAddNoteSaved": {
+    "description": "Snack bar after a note was saved"
+  },
+  "refillTitle": "Carry over undone todos",
+  "@refillTitle": {
+    "description": "Title of the dialog that copies or moves undone todos to the selected day"
+  },
+  "refillMove": "Move",
+  "@refillMove": {
+    "description": "Choice: the todos leave their day"
+  },
+  "refillCopy": "Copy",
+  "@refillCopy": {
+    "description": "Choice: the todos stay in their day too"
+  },
+  "refillMoveHelp": "They leave their day and appear on the selected one.",
+  "@refillMoveHelp": {
+    "description": "Explains the Move choice"
+  },
+  "refillCopyHelp": "They stay in their day and also appear on the selected one.",
+  "@refillCopyHelp": {
+    "description": "Explains the Copy choice"
+  },
+  "refillSelectAll": "Select All",
+  "@refillSelectAll": {
+    "description": "Button that ticks every todo"
+  },
+  "refillSelectNone": "Select None",
+  "@refillSelectNone": {
+    "description": "Button that unticks every todo"
+  },
+  "refillMoveHere": "Move here",
+  "@refillMoveHere": {
+    "description": "Button that moves the ticked todos to the selected day"
+  },
+  "refillCopyHere": "Copy here",
+  "@refillCopyHere": {
+    "description": "Button that copies the ticked todos to the selected day"
+  },
+  "weekReviewTitle": "Week review",
+  "@weekReviewTitle": {
+    "description": "Title of the week review screen"
+  },
+  "weekReviewPreviousWeek": "Previous week",
+  "@weekReviewPreviousWeek": {
+    "description": "Tooltip of the button showing the previous week"
+  },
+  "weekReviewNextWeek": "Next week",
+  "@weekReviewNextWeek": {
+    "description": "Tooltip of the button showing the next week"
+  },
+  "weekReviewRange": "{start} to {end}",
+  "@weekReviewRange": {
+    "description": "The week's first and last days",
+    "placeholders": {
+      "start": {
+        "type": "String",
+        "example": "5 Oct"
+      },
+      "end": {
+        "type": "String",
+        "example": "11 Oct 2026"
+      }
+    }
+  },
+  "weekReviewSummary": "{doneCount} done, {openCount} still open, {eventCount, plural, =1{1 event} other{{eventCount} events}}",
+  "@weekReviewSummary": {
+    "description": "Counts of the week: todos done, todos still open, events",
+    "placeholders": {
+      "doneCount": {
+        "type": "int"
+      },
+      "openCount": {
+        "type": "int"
+      },
+      "eventCount": {
+        "type": "int"
+      }
+    }
+  },
+  "weekReviewCarriedOver": "Carried over",
+  "@weekReviewCarriedOver": {
+    "description": "Section of the todos carried over from day to day"
+  },
+  "weekReviewOnDays": "{count, plural, =1{on 1 day} other{on {count} days}}",
+  "@weekReviewOnDays": {
+    "description": "How many days a carried-over todo appeared on",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weekReviewStillOpen": "Still open",
+  "@weekReviewStillOpen": {
+    "description": "Section of the todos still undone"
+  },
+  "weekReviewDone": "Done",
+  "@weekReviewDone": {
+    "description": "Section of the todos done"
+  },
+  "weekReviewEvents": "Events",
+  "@weekReviewEvents": {
+    "description": "Section of the week's events"
+  },
+  "dayEvents": "Events",
+  "@dayEvents": {
+    "description": "Title of the day's events section"
+  },
+  "dayTasks": "Tasks",
+  "@dayTasks": {
+    "description": "Title of the day's todos section"
+  },
+  "dayLogs": "Logs",
+  "@dayLogs": {
+    "description": "Title of the day's log section"
+  },
+  "dayNotes": "Notes",
+  "@dayNotes": {
+    "description": "Title of the day's free notes section"
+  },
+  "errorInitFailed": "Failed to initialize the application. Please restart app.",
+  "@errorInitFailed": {
+    "description": "Error dialog message when the app could not start"
+  },
+  "errorFileOperation": "Failed to perform file operation. Please check your storage permissions.",
+  "@errorFileOperation": {
+    "description": "Error message when reading or writing a file failed"
+  },
+  "errorDirectory": "Failed to access directory. Please check your storage permissions.",
+  "@errorDirectory": {
+    "description": "Error message when a folder could not be accessed"
+  },
+  "errorPermissionDenied": "Permission denied. Please grant necessary permissions.",
+  "@errorPermissionDenied": {
+    "description": "Error message when a system permission is missing"
+  },
+  "errorParse": "Failed to parse content. The file format may be invalid.",
+  "@errorParse": {
+    "description": "Error message when a file could not be read as expected"
+  },
+  "errorValidation": "Invalid input. Please check your data and try again.",
+  "@errorValidation": {
+    "description": "Error message when what the user typed is not valid"
+  },
+  "errorNetwork": "Network error. Please check your internet connection.",
+  "@errorNetwork": {
+    "description": "Error message after a network failure"
+  },
+  "errorWidget": "Widget operation failed. Please try again.",
+  "@errorWidget": {
+    "description": "Error message when the home screen widget could not be updated"
+  },
+  "errorNotification": "Failed to send notification. Please check your notification settings.",
+  "@errorNotification": {
+    "description": "Error message when a notification could not be shown"
+  },
+  "errorGeneric": "An error occurred. Please try again.",
+  "@errorGeneric": {
+    "description": "Error message for an error of unknown kind"
+  },
+  "errorScreenTitle": "Oops! Something went wrong",
+  "@errorScreenTitle": {
+    "description": "Title of the screen shown in place of a part of the app that crashed"
+  },
+  "errorUnexpected": "An unexpected error occurred. Please restart the app.",
+  "@errorUnexpected": {
+    "description": "Message of the crash screen for an unknown error"
+  },
+  "errorTemplateEmpty": "The template cannot be empty.",
+  "@errorTemplateEmpty": {
+    "description": "Settings, daily file name template: error when the field is empty"
+  },
+  "errorTemplatePathSeparator": "The template cannot hold a path separator.",
+  "@errorTemplatePathSeparator": {
+    "description": "Settings, daily file name template: error when it contains / or \\"
+  },
+  "errorTemplateIllegalCharacters": "The template cannot hold : * ? \" < > | characters.",
+  "@errorTemplateIllegalCharacters": {
+    "description": "Settings, daily file name template: error when it contains a character forbidden in file names; keep the list of characters as is"
+  },
+  "errorTemplateLeadingDot": "The template cannot start with a dot.",
+  "@errorTemplateLeadingDot": {
+    "description": "Settings, daily file name template: error when it starts with a dot"
+  },
+  "errorTemplateMissing": "The template must hold {placeholder}.",
+  "@errorTemplateMissing": {
+    "description": "Settings, daily file name template: error when a date placeholder is missing",
+    "placeholders": {
+      "placeholder": {
+        "type": "String",
+        "example": "YYYY"
+      }
+    }
+  },
+  "errorTemplateRepeated": "The template must hold {placeholder} only once.",
+  "@errorTemplateRepeated": {
+    "description": "Settings, daily file name template: error when a date placeholder appears twice",
+    "placeholders": {
+      "placeholder": {
+        "type": "String",
+        "example": "MM"
+      }
+    }
+  },
+  "shareSaveError": "Could not save: {error}",
+  "@shareSaveError": {
+    "description": "Snack bar when text shared from another app could not be saved",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "FileSystemException: Permission denied"
+      }
+    }
+  },
+  "icsFileEmpty": "File is empty or could not be read",
+  "@icsFileEmpty": {
+    "description": "Snack bar when a calendar file shared to the app is empty or unreadable"
+  },
+  "icsReadError": "Error reading file: {error}",
+  "@icsReadError": {
+    "description": "Snack bar when a file shared to the app could not be read",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Exception: Unable to open input stream"
+      }
+    }
+  },
+  "icsNotACalendar": "This is not a calendar file (.ics): nothing was imported",
+  "@icsNotACalendar": {
+    "description": "Snack bar when the file shared to the app is not an .ics calendar"
+  },
+  "icsNoEvents": "No events found in calendar file",
+  "@icsNoEvents": {
+    "description": "Snack bar when a shared calendar file holds no event"
+  },
+  "icsProcessError": "Error processing calendar: {error}",
+  "@icsProcessError": {
+    "description": "Snack bar when a shared calendar file could not be imported",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Exception: Failed to parse ICS content"
+      }
+    }
+  },
+  "icsAddTitle": "Add Calendar Events",
+  "@icsAddTitle": {
+    "description": "Title of the dialog that confirms the import of events from a calendar file"
+  },
+  "icsFoundEvents": "{count, plural, =1{Found 1 event to add:} other{Found {count} events to add:}}",
+  "@icsFoundEvents": {
+    "description": "Calendar import dialog: line above the list of the events to import",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "icsAddButton": "Add Events",
+  "@icsAddButton": {
+    "description": "Calendar import dialog: button that adds the events to the days"
+  },
+  "icsAlreadyThere": "These events are already in PlaneTxt",
+  "@icsAlreadyThere": {
+    "description": "Snack bar after a calendar import when every event was already in the days"
+  },
+  "icsAdded": "{count, plural, =1{Added 1 event} other{Added {count} events}}",
+  "@icsAdded": {
+    "description": "Snack bar after a calendar import",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "icsAddedSomeSkipped": "{added, plural, =1{Added 1 event} other{Added {added} events}}, {skipped} already there",
+  "@icsAddedSomeSkipped": {
+    "description": "Snack bar after a calendar import where some events were already in the days",
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "icsAddError": "Error adding events: {error}",
+  "@icsAddError": {
+    "description": "Snack bar when imported events could not be written to the days",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "FileSystemException: Permission denied"
+      }
+    }
+  },
+  "notificationChannelName": "Event Reminders",
+  "@notificationChannelName": {
+    "description": "Name of the Android notification channel of event reminders, shown in the system settings"
+  },
+  "notificationChannelDescription": "Notifications for upcoming events in PlaneTxt",
+  "@notificationChannelDescription": {
+    "description": "Description of the Android notification channel of event reminders"
+  },
+  "notificationOpenAction": "Open notification",
+  "@notificationOpenAction": {
+    "description": "Linux: label of the default action of a reminder notification"
+  },
+  "homeWidgetNoContentToday": "No content for today",
+  "@homeWidgetNoContentToday": {
+    "description": "Home screen widget when today's file is empty"
+  },
+  "homeWidgetEvents": "Events",
+  "@homeWidgetEvents": {
+    "description": "Home screen widget: title of the list of today's events"
+  },
+  "homeWidgetTasks": "Tasks",
+  "@homeWidgetTasks": {
+    "description": "Home screen widget: title of the list of today's todos"
+  },
+  "homeWidgetNoEventsOrTasks": "No events or tasks for today",
+  "@homeWidgetNoEventsOrTasks": {
+    "description": "Home screen widget when today has neither event nor todo"
+  },
+  "homeWidgetNoRecentNotes": "No recent notes",
+  "@homeWidgetNoRecentNotes": {
+    "description": "Home screen widget when there is no note to show"
+  }
+}

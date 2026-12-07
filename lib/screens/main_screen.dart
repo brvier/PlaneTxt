@@ -3,6 +3,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:planetxt/constants/app_constants.dart';
+import 'package:planetxt/l10n/l10n.dart';
 import 'package:planetxt/providers/daily_file_provider.dart';
 import 'package:planetxt/providers/directory_provider.dart';
 import 'package:planetxt/providers/note_file_provider.dart';
@@ -265,26 +266,20 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
       return;
     }
 
+    final l10n = context.l10n;
     final choose = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Where should your files live?'),
-        content: const Text(
-          'PlaneTxt keeps your days and notes as plain Markdown files.\n\n'
-          'Pick a folder shared by a sync app (Syncthing, Dropbox, ...) to '
-          'reach them from your other devices. By default they stay '
-          'private to PlaneTxt: sync apps cannot see them, and uninstalling '
-          'the app deletes them.\n\n'
-          'You can change this later in Settings.',
-        ),
+        title: Text(l10n.mainStorageChoiceTitle),
+        content: Text(l10n.mainStorageChoiceBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text('Keep default'),
+            child: Text(l10n.mainKeepDefault),
           ),
           FilledButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: const Text('Choose a folder'),
+            child: Text(l10n.mainChooseFolder),
           ),
         ],
       ),
@@ -305,18 +300,15 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
     return MaterialBanner(
       leading: Icon(Icons.folder_off,
           color: Theme.of(context).colorScheme.error),
-      content: const Text(
-          "Your storage folder can't be reached (deleted, moved, or access "
-          'revoked). Until you select it again, changes are saved to the '
-          "app's private folder and won't sync."),
+      content: Text(context.l10n.mainStorageLost),
       actions: [
         TextButton(
           onPressed: () => setState(() => _storageBannerDismissed = true),
-          child: const Text('Later'),
+          child: Text(context.l10n.mainLater),
         ),
         FilledButton(
           onPressed: () => StorageSection.pickCustomFolder(context),
-          child: const Text('Select folder'),
+          child: Text(context.l10n.mainSelectFolder),
         ),
       ],
     );
@@ -335,19 +327,17 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
     return MaterialBanner(
       leading: Icon(Icons.call_split,
           color: Theme.of(context).colorScheme.tertiary),
-      content: Text(count == 1
-          ? 'A file has two conflicting versions.'
-          : '$count files have two conflicting versions.'),
+      content: Text(context.l10n.mainConflictCount(count)),
       actions: [
         TextButton(
           onPressed: () => setState(() => _dismissedConflicts = conflicts),
-          child: const Text('Dismiss'),
+          child: Text(context.l10n.commonDismiss),
         ),
         FilledButton(
           onPressed: () => Navigator.of(context).push(
             MaterialPageRoute(builder: (_) => const ConflictScreen()),
           ),
-          child: const Text('Resolve'),
+          child: Text(context.l10n.mainResolve),
         ),
       ],
     );
@@ -366,8 +356,8 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
     final done = daily.cacheProgressDone + notes.cacheProgressDone;
     final total = daily.cacheProgressTotal + notes.cacheProgressTotal;
     final label = total > 0
-        ? 'Building cache... $done/$total files'
-        : 'Building cache...';
+        ? context.l10n.mainBuildingCacheProgress(done, total)
+        : context.l10n.mainBuildingCache;
 
     return Material(
       color: Theme.of(context).colorScheme.surfaceContainerHighest,
@@ -417,18 +407,18 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
             _currentIndex = index;
           });
         },
-        items: const [
+        items: [
           BottomNavigationBarItem(
-            icon: Icon(Icons.calendar_today),
-            label: 'Calendar',
+            icon: const Icon(Icons.calendar_today),
+            label: context.l10n.mainNavCalendar,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.note),
-            label: 'Notes',
+            icon: const Icon(Icons.note),
+            label: context.l10n.mainNavNotes,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.settings),
-            label: 'Settings',
+            icon: const Icon(Icons.settings),
+            label: context.l10n.mainNavSettings,
           ),
         ],
       ),

@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:planetxt/l10n/l10n.dart';
 import 'package:planetxt/providers/daily_file_provider.dart';
 import 'package:planetxt/screens/week_review_screen.dart';
 import 'package:planetxt/services/file_store/io_file_store.dart';
@@ -54,5 +55,26 @@ void main() {
     await tester.pumpAndSettle();
     expect(provider.selectedDate, '20261007');
     expect(find.byType(WeekReviewScreen), findsNothing);
+  });
+
+  testWidgets('speaks the language of the app, dates included (#6)',
+      (tester) async {
+    await tester.runAsync(() => provider.loadDailyFiles());
+    await tester.pumpWidget(ChangeNotifierProvider.value(
+      value: provider,
+      child: MaterialApp(
+        locale: const Locale('fr'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: WeekReviewScreen(day: DateTime(2026, 10, 8)),
+      ),
+    ));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Revue de la semaine'), findsOneWidget);
+    expect(find.text('Du 5 oct. au 11 oct. 2026'), findsOneWidget);
+    expect(find.text('Reportées'), findsOneWidget);
+    expect(find.text('sur 2 jours'), findsOneWidget);
+    expect(find.text('mer. 7 oct.'), findsOneWidget);
   });
 }

@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:planetxt/l10n/l10n.dart';
 import 'package:planetxt/models/expected_content.dart';
 import 'package:planetxt/models/note_file.dart';
 import 'package:planetxt/providers/note_file_provider.dart';
@@ -34,6 +35,7 @@ class _NotesViewState extends State<NotesView> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Consumer<NoteFileProvider>(
       builder: (context, noteFileProvider, child) {
         final filteredNotes = _filterNotes(noteFileProvider.noteFiles);
@@ -47,7 +49,7 @@ class _NotesViewState extends State<NotesView> {
               child: TextField(
                 controller: _searchController,
                 decoration: InputDecoration(
-                  hintText: 'Search notes...',
+                  hintText: l10n.notesSearchHint,
                   prefixIcon: const Icon(Icons.search),
                   suffixIcon: _searchQuery.isNotEmpty
                       ? IconButton(
@@ -114,7 +116,7 @@ class _NotesViewState extends State<NotesView> {
               child: FloatingActionButton.extended(
                 onPressed: _addNote,
                 icon: const Icon(Icons.add),
-                label: const Text('Add Note'),
+                label: Text(l10n.notesAddButton),
               ),
             ),
           ],
@@ -124,6 +126,7 @@ class _NotesViewState extends State<NotesView> {
   }
 
   Widget _buildEmptyState() {
+    final l10n = context.l10n;
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -135,14 +138,14 @@ class _NotesViewState extends State<NotesView> {
           ),
           const SizedBox(height: 16),
           Text(
-            _searchQuery.isEmpty ? 'No notes yet' : 'No notes found',
+            _searchQuery.isEmpty ? l10n.notesEmpty : l10n.notesNoneFound,
             style: Theme.of(context).textTheme.headlineSmall,
           ),
           const SizedBox(height: 8),
           Text(
             _searchQuery.isEmpty
-                ? 'Tap the + button to create your first note'
-                : 'Try a different search term',
+                ? l10n.notesEmptyHint
+                : l10n.notesNoneFoundHint,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: Theme.of(context).colorScheme.outline,
                 ),
@@ -200,6 +203,7 @@ class _NotesViewState extends State<NotesView> {
 
   Future<void> _shareNote(NoteFile note) async {
     final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n;
     try {
       if (Platform.isAndroid) {
         await IntentHandlerService.shareText(note.content,
@@ -207,10 +211,11 @@ class _NotesViewState extends State<NotesView> {
       } else {
         await Clipboard.setData(ClipboardData(text: note.content));
         messenger.showSnackBar(SnackBar(
-            content: Text('"${note.displayName}" copied to the clipboard')));
+            content: Text(l10n.notesCopiedToClipboard(note.displayName))));
       }
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('Could not share: $e')));
+      messenger.showSnackBar(
+          SnackBar(content: Text(l10n.notesShareFailed(e.toString()))));
     }
   }
 
@@ -218,20 +223,22 @@ class _NotesViewState extends State<NotesView> {
   Future<void> _archiveNote(NoteFile note) async {
     final provider = context.read<NoteFileProvider>();
     final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n;
     try {
       final archivedPath = await provider.archiveNoteFile(note);
       messenger.showSnackBar(SnackBar(
-        content: Text('"${note.displayName}" moved to $archivedPath'),
+        content: Text(l10n.notesMovedTo(note.displayName, archivedPath)),
         action: SnackBarAction(
-          label: 'Undo',
+          label: l10n.commonUndo,
           onPressed: () => provider
               .unarchiveNoteFile(archivedPath, note)
-              .catchError((Object e) => messenger.showSnackBar(
-                  SnackBar(content: Text('Could not restore: $e')))),
+              .catchError((Object e) => messenger.showSnackBar(SnackBar(
+                  content: Text(l10n.notesRestoreFailed(e.toString()))))),
         ),
       ));
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('Could not archive: $e')));
+      messenger.showSnackBar(
+          SnackBar(content: Text(l10n.notesArchiveFailed(e.toString()))));
     }
   }
 
@@ -246,19 +253,19 @@ class _NotesViewState extends State<NotesView> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete Note'),
-        content: Text('Are you sure you want to delete "${note.displayName}"?'),
+        title: Text(context.l10n.notesDeleteTitle),
+        content: Text(context.l10n.notesDeleteConfirm(note.displayName)),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.commonCancel),
           ),
           TextButton(
             onPressed: () {
               context.read<NoteFileProvider>().deleteNoteFile(note);
               Navigator.of(context).pop();
             },
-            child: const Text('Delete'),
+            child: Text(context.l10n.commonDelete),
           ),
         ],
       ),
@@ -274,6 +281,7 @@ Future<void> openNoteEditor(BuildContext context, NoteFile note) async {
   final provider = context.read<NoteFileProvider>();
   final messenger = ScaffoldMessenger.of(context);
   final errorColor = Theme.of(context).colorScheme.error;
+  final l10n = context.l10n;
 
   // Edit what is on disk, not the list's copy: it can be older.
   final NoteFile? fresh;
@@ -281,15 +289,14 @@ Future<void> openNoteEditor(BuildContext context, NoteFile note) async {
     fresh = await provider.reloadNote(note.relativePath);
   } catch (e) {
     messenger.showSnackBar(SnackBar(
-      content: Text('"${note.displayName}" could not be read (is it valid '
-          'UTF-8 text?). It was left untouched.'),
+      content: Text(l10n.notesUnreadable(note.displayName)),
       backgroundColor: errorColor,
     ));
     return;
   }
   if (fresh == null) {
     messenger.showSnackBar(SnackBar(
-      content: Text('"${note.displayName}" no longer exists'),
+      content: Text(l10n.notesNoLongerExists(note.displayName)),
     ));
     return;
   }
@@ -381,16 +388,17 @@ class _AddNoteDialogState extends State<_AddNoteDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return AlertDialog(
-      title: const Text('Add Note'),
+      title: Text(l10n.notesAddTitle),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           TextField(
             controller: _nameController,
             decoration: InputDecoration(
-              labelText: 'Note Name',
-              hintText: 'Enter note name',
+              labelText: l10n.notesNameLabel,
+              hintText: l10n.notesNameHint,
               errorText: _error,
             ),
             onChanged: (_) {
@@ -400,9 +408,9 @@ class _AddNoteDialogState extends State<_AddNoteDialog> {
           const SizedBox(height: 16),
           TextField(
             controller: _folderController,
-            decoration: const InputDecoration(
-              labelText: 'Folder (optional)',
-              hintText: 'e.g., Work, Personal',
+            decoration: InputDecoration(
+              labelText: l10n.notesFolderLabel,
+              hintText: l10n.notesFolderHint,
             ),
           ),
         ],
@@ -410,11 +418,11 @@ class _AddNoteDialogState extends State<_AddNoteDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
+          child: Text(l10n.commonCancel),
         ),
         TextButton(
           onPressed: _creating ? null : _createNote,
-          child: const Text('Create'),
+          child: Text(l10n.notesCreate),
         ),
       ],
     );
@@ -439,13 +447,13 @@ class _AddNoteDialogState extends State<_AddNoteDialog> {
       if (!mounted) return;
       setState(() {
         _creating = false;
-        _error = 'A note with this name already exists';
+        _error = context.l10n.notesAlreadyExists;
       });
     } catch (e) {
       if (!mounted) return;
       setState(() {
         _creating = false;
-        _error = 'Could not create the note: $e';
+        _error = context.l10n.notesCreateFailed(e.toString());
       });
     }
   }
@@ -477,22 +485,23 @@ class _RenameNoteDialogState extends State<_RenameNoteDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return AlertDialog(
-      title: const Text('Rename Note'),
+      title: Text(l10n.notesRenameTitle),
       content: TextField(
         controller: _nameController,
-        decoration: const InputDecoration(
-          labelText: 'Note Name',
+        decoration: InputDecoration(
+          labelText: l10n.notesNameLabel,
         ),
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
+          child: Text(l10n.commonCancel),
         ),
         TextButton(
           onPressed: _renameNote,
-          child: const Text('Rename'),
+          child: Text(l10n.commonRename),
         ),
       ],
     );
@@ -504,6 +513,7 @@ class _RenameNoteDialogState extends State<_RenameNoteDialog> {
 
     final noteFileProvider =
         Provider.of<NoteFileProvider>(context, listen: false);
+    final l10n = context.l10n;
     final success = await noteFileProvider.renameNoteFile(widget.note, newName);
 
     if (!mounted) return;
@@ -511,13 +521,12 @@ class _RenameNoteDialogState extends State<_RenameNoteDialog> {
     if (success) {
       Navigator.of(context).pop();
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Note renamed to "$newName"')),
+        SnackBar(content: Text(l10n.notesRenamed(newName))),
       );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-              'Failed to rename note. A file with that name may already exist.'),
+        SnackBar(
+          content: Text(l10n.notesRenameFailed),
           backgroundColor: Colors.red,
         ),
       );

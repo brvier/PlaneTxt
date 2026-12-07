@@ -31,6 +31,7 @@ PlaneTxt (formerly Planova) is the successor of MOrg: it replaces the calendar.t
 - **Right-to-left text**: a line in Persian, Arabic or Hebrew reads right to left, even mixed with English words. The editor follows the language most of the text is written in.
 - **ICS import**: share an .ics file to PlaneTxt to merge its events into the right days. Importing the same file twice adds nothing. Any other shared text can be added to today as a todo, an event or a log, or saved as a new note.
 - **Home screen widget** (Android): today's events and todos, with light and dark styles and adjustable transparency.
+- **Languages**: English and French, following the device's language. More can be added, see [Translations](#translations).
 - **Themes**: system, light or dark mode, with Gruvbox, Nord, Adwaita, Monokai and Everforest color themes.
 - **Your storage, your rules**: keep the default app folder or pick any folder through the system picker. No storage permission is needed.
 - **External edits are safe**: files changed by another tool are picked up, writes are atomic, and nothing is overwritten silently.
@@ -118,11 +119,18 @@ Done:
 - [x] Linux desktop build
 - [x] Unit tests and CI
 - [x] Google Play and F-Droid listings
+- [x] Translatable interface, in English and French
 
 Next:
 
 - [ ] IzzyOnDroid listing
 - [ ] Desktop layout for wide screens
+
+## Translations
+
+The interface follows the device's language when PlaneTxt has it, and falls back to English. Its texts live in `lib/l10n/`, one [ARB](https://github.com/google/app-resource-bundle) file per language: `app_en.arb` is the reference, with a description of each text, and `app_fr.arb` the French translation. The Android home screen widget has a few more in `android/app/src/main/res/values*/strings.xml`.
+
+To add a language, copy `app_en.arb` to `app_<code>.arb` (for example `app_es.arb`), set `"@@locale"` to the code, translate the values and leave out the `@` entries. Keep the `{placeholders}` as they are, and the plural forms `{count, plural, =1{...} other{...}}`. Texts not translated yet show in English. `flutter pub get` regenerates the Dart code from these files.
 
 ## Contributing
 

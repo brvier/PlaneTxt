@@ -301,6 +301,19 @@ void main() {
       expect(editorText(tester), '1. one\n2. ');
     });
 
+    testWidgets('a text mostly in Persian is edited right to left (#7)',
+        (tester) async {
+      await tester.pumpWidget(editor(initial: '## Notes\nbuy milk'));
+      TextDirection? direction() =>
+          tester.widget<TextField>(find.byType(TextField)).textDirection;
+      expect(direction(), TextDirection.ltr);
+
+      await tester.enterText(
+          find.byType(TextField), '## Notes\nتست نگارش واژگان English در بین');
+      await tester.pump();
+      expect(direction(), TextDirection.rtl);
+    });
+
     testWidgets('Enter in plain text adds a plain line break',
         (tester) async {
       await tester.pumpWidget(editor());

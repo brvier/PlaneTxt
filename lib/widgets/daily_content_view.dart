@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:planetxt/models/calendar_event.dart';
 import 'package:planetxt/providers/daily_file_provider.dart';
 import 'package:planetxt/utils/markdown_parser.dart';
+import 'package:planetxt/widgets/auto_direction.dart';
 import 'package:planetxt/widgets/inline_markdown.dart';
 
 class DailyContentView extends StatelessWidget {
@@ -105,46 +106,49 @@ class _EventRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _BulletDot(color: Theme.of(context).colorScheme.primary),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Text(
-                      event.formattedTime,
+      child: AutoDirection(
+        text: event.displayTitle,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _BulletDot(color: Theme.of(context).colorScheme.primary),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Text(
+                        event.formattedTime,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              fontWeight: FontWeight.bold,
+                              color: Theme.of(context).colorScheme.primary,
+                            ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: InlineMarkdown(
+                          data: event.displayTitle,
+                          style: Theme.of(context).textTheme.bodyMedium,
+                        ),
+                      ),
+                    ],
+                  ),
+                  if (event.description.isNotEmpty) ...[
+                    const SizedBox(height: 2),
+                    InlineMarkdown(
+                      data: event.description,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            fontWeight: FontWeight.bold,
-                            color: Theme.of(context).colorScheme.primary,
+                            color:
+                                Theme.of(context).colorScheme.onSurfaceVariant,
                           ),
                     ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: InlineMarkdown(
-                        data: event.displayTitle,
-                        style: Theme.of(context).textTheme.bodyMedium,
-                      ),
-                    ),
                   ],
-                ),
-                if (event.description.isNotEmpty) ...[
-                  const SizedBox(height: 2),
-                  InlineMarkdown(
-                    data: event.description,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color:
-                              Theme.of(context).colorScheme.onSurfaceVariant,
-                        ),
-                  ),
                 ],
-              ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -211,34 +215,37 @@ class _TaskRow extends StatelessWidget {
         borderRadius: BorderRadius.circular(4),
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 4),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(
-                done ? Icons.check_box : Icons.check_box_outline_blank,
-                size: 20,
-                color: done ? colors.secondary : colors.error,
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: InlineMarkdown(
-                  data: text,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        decoration: done ? TextDecoration.lineThrough : null,
-                        color: done ? colors.onSurfaceVariant : null,
-                      ),
+          child: AutoDirection(
+            text: text,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(
+                  done ? Icons.check_box : Icons.check_box_outline_blank,
+                  size: 20,
+                  color: done ? colors.secondary : colors.error,
                 ),
-              ),
-              if (saving)
-                const Padding(
-                  padding: EdgeInsets.only(left: 8, top: 2),
-                  child: SizedBox(
-                    width: 14,
-                    height: 14,
-                    child: CircularProgressIndicator(strokeWidth: 2),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: InlineMarkdown(
+                    data: text,
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          decoration: done ? TextDecoration.lineThrough : null,
+                          color: done ? colors.onSurfaceVariant : null,
+                        ),
                   ),
                 ),
-            ],
+                if (saving)
+                  const Padding(
+                    padding: EdgeInsetsDirectional.only(start: 8, top: 2),
+                    child: SizedBox(
+                      width: 14,
+                      height: 14,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
       ),
@@ -268,17 +275,19 @@ class _TextSection extends StatelessWidget {
       children: lines
           .map((line) => Padding(
                 padding: const EdgeInsets.only(bottom: 8),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _BulletDot(
-                        color: Theme.of(context).colorScheme.primary),
-                    Expanded(
-                      child: InlineMarkdown(
-                          data: line,
-                          style: Theme.of(context).textTheme.bodyMedium),
-                    ),
-                  ],
+                child: AutoDirection(
+                  text: line,
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _BulletDot(color: Theme.of(context).colorScheme.primary),
+                      Expanded(
+                        child: InlineMarkdown(
+                            data: line,
+                            style: Theme.of(context).textTheme.bodyMedium),
+                      ),
+                    ],
+                  ),
                 ),
               ))
           .toList(),
@@ -342,7 +351,7 @@ class _BulletDot extends StatelessWidget {
     return Container(
       width: 4,
       height: 4,
-      margin: const EdgeInsets.only(top: 6, right: 8),
+      margin: const EdgeInsetsDirectional.only(top: 6, end: 8),
       decoration: BoxDecoration(color: color, shape: BoxShape.circle),
     );
   }

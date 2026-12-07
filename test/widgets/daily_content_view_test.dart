@@ -169,7 +169,37 @@ void main() {
     expect(_styleOf(_spanOf(tester, 'see todo.md'), 'todo.md')?.fontFamily,
         'monospace');
   });
+
+  testWidgets('lays each line out in the direction of its first letter (#7)',
+      (tester) async {
+    File('${tempDir.path}/Org/dailies/$date.md').writeAsStringSync(
+        '# Events\n- @09:00 جلسه با Ali\n\n'
+        '# Todos\n- [ ] خرید **شیر**\n- [ ] buy milk\n\n'
+        '# Notes\nتست نگارش واژگان English در بین جملات فارسی\nidea\n');
+    await pumpDay(tester);
+
+    expect(_directionAt(tester, 'جلسه با Ali'), TextDirection.rtl);
+    expect(_directionAt(tester, 'خرید شیر'), TextDirection.rtl);
+    expect(_directionAt(tester, 'تست نگارش واژگان English در بین جملات فارسی'),
+        TextDirection.rtl);
+    expect(_directionAt(tester, 'buy milk'), TextDirection.ltr);
+    expect(_directionAt(tester, 'idea'), TextDirection.ltr);
+
+    // The checkbox of a Persian todo is on its right, that of an English
+    // one on its left.
+    Offset checkbox(String text) => tester.getCenter(find.descendant(
+        of: find.ancestor(of: find.text(text), matching: find.byType(Row)).first,
+        matching: find.byIcon(Icons.check_box_outline_blank)));
+    expect(checkbox('خرید شیر').dx,
+        greaterThan(tester.getCenter(find.text('خرید شیر')).dx));
+    expect(checkbox('buy milk').dx,
+        lessThan(tester.getCenter(find.text('buy milk')).dx));
+  });
 }
+
+/// The direction [text] is laid out in.
+TextDirection _directionAt(WidgetTester tester, String text) =>
+    Directionality.of(tester.element(find.text(text)));
 
 /// The rich text of the markdown that reads [plainText] once rendered.
 TextSpan _spanOf(WidgetTester tester, String plainText) => tester

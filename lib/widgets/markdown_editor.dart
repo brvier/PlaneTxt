@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:planetxt/models/expected_content.dart';
 import 'package:planetxt/utils/exceptions.dart';
 import 'package:planetxt/utils/logger.dart';
+import 'package:planetxt/utils/text_direction.dart';
 
 enum EditorMode {
   embedded, // For use within other widgets (like DailyEditor)
@@ -76,6 +77,22 @@ class MarkdownEditorState extends State<MarkdownEditor>
   String? _base;
   bool _conflictPending = false;
   bool _applyingExternal = false;
+
+  /// The text [_direction] was worked out from.
+  String? _directionText;
+  TextDirection? _direction;
+
+  /// The field's direction, from the words of its text: a text field has
+  /// one for all its paragraphs, so a note written mostly in Persian reads
+  /// right to left as a whole, its English headers included.
+  TextDirection? get _textDirection {
+    final text = _controller.text;
+    if (text != _directionText) {
+      _directionText = text;
+      _direction = documentDirectionOf(text);
+    }
+    return _direction;
+  }
 
   @override
   void initState() {
@@ -365,6 +382,7 @@ class MarkdownEditorState extends State<MarkdownEditor>
             maxLines: null,
             expands: true,
             textAlignVertical: TextAlignVertical.top,
+            textDirection: _textDirection,
             decoration: InputDecoration(
               hintText: widget.hintText,
               border: const OutlineInputBorder(),

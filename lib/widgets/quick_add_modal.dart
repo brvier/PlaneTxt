@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:planetxt/providers/theme_provider.dart';
 import 'package:planetxt/utils/daily_content_helper.dart';
+import 'package:planetxt/utils/text_direction.dart';
 
 enum QuickAddType {
   event,
@@ -172,13 +173,18 @@ class _QuickAddModalState extends State<QuickAddModal> {
             const SizedBox(height: 16),
 
             // Title input
-            TextField(
-              controller: _titleController,
-              decoration: const InputDecoration(
-                hintText: 'Enter title...',
-                border: OutlineInputBorder(),
+            // In the direction of what is typed: right to left for Persian.
+            ValueListenableBuilder<TextEditingValue>(
+              valueListenable: _titleController,
+              builder: (context, value, _) => TextField(
+                controller: _titleController,
+                textDirection: paragraphDirectionOf(value.text),
+                decoration: const InputDecoration(
+                  hintText: 'Enter title...',
+                  border: OutlineInputBorder(),
+                ),
+                autofocus: true,
               ),
-              autofocus: true,
             ),
             const SizedBox(height: 12),
 

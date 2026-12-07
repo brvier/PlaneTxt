@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:planetxt/utils/logger.dart';
+import 'package:planetxt/widgets/auto_direction.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// One short piece of markdown, rendered inside a list row: no block
 /// spacing above or below, headers no bigger than the surrounding text,
 /// and a single line break kept as written - the daily files are plain
-/// text, where a wrapped line is a line.
+/// text, where a wrapped line is a line. It reads in the direction of its
+/// first letter, right to left for one in Persian, Arabic or Hebrew.
 class InlineMarkdown extends StatelessWidget {
   final String data;
 
@@ -20,11 +22,14 @@ class InlineMarkdown extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final base = style ?? DefaultTextStyle.of(context).style;
-    return MarkdownBody(
-      data: data,
-      softLineBreak: true,
-      styleSheet: _styleSheet(context, base),
-      onTapLink: (text, href, title) => _openLink(context, href),
+    return AutoDirection(
+      text: data,
+      child: MarkdownBody(
+        data: data,
+        softLineBreak: true,
+        styleSheet: _styleSheet(context, base),
+        onTapLink: (text, href, title) => _openLink(context, href),
+      ),
     );
   }
 

@@ -4,6 +4,7 @@ import 'package:planetxt/providers/daily_file_provider.dart';
 import 'package:planetxt/providers/note_file_provider.dart';
 import 'package:planetxt/screens/notes_view.dart';
 import 'package:planetxt/utils/search.dart';
+import 'package:planetxt/utils/text_direction.dart';
 import 'package:provider/provider.dart';
 
 /// Search every day and every note. A day opens in the calendar, a note in
@@ -76,7 +77,10 @@ class _HitTile extends StatelessWidget {
           : note!.displayName),
       subtitle: subtitle.isEmpty
           ? null
-          : Text(subtitle, maxLines: 4, overflow: TextOverflow.ellipsis),
+          : Text(subtitle,
+              textDirection: paragraphDirectionOf(subtitle),
+              maxLines: 4,
+              overflow: TextOverflow.ellipsis),
       onTap: () {
         if (date != null) {
           // The calendar follows the selected date.

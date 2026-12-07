@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:planetxt/models/note_file.dart';
+import 'package:planetxt/utils/text_direction.dart';
 
 class NoteListItem extends StatelessWidget {
   final NoteFile note;
@@ -25,6 +26,7 @@ class NoteListItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final preview = _getPreview(note.content);
     return Card(
       margin: const EdgeInsets.only(bottom: 8),
       child: ListTile(
@@ -37,6 +39,7 @@ class NoteListItem extends StatelessWidget {
         ),
         title: Text(
           note.displayName,
+          textDirection: paragraphDirectionOf(note.displayName),
           style: Theme.of(context).textTheme.titleMedium,
         ),
         subtitle: Column(
@@ -50,7 +53,8 @@ class NoteListItem extends StatelessWidget {
                     ),
               ),
             Text(
-              _getPreview(note.content),
+              preview,
+              textDirection: paragraphDirectionOf(preview),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: Theme.of(context).textTheme.bodyMedium,

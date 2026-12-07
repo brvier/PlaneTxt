@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+- Todos, logs and notes show their Markdown rendered - bold, italic, code - and their links open in the browser, in the day view, the week review and the carry-over dialog. A done todo keeps its links struck through ([#5](https://github.com/brvier/PlaneTxt/issues/5))
+
 ## [2.3.0] - 2026-10-25
 
 ### Added

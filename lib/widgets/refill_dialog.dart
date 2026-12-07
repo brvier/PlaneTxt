@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:planetxt/widgets/inline_markdown.dart';
 
 class RefillTodo {
   /// The task text, without its `- [ ]` marker.
@@ -123,7 +124,7 @@ class _RefillDialogState extends State<RefillDialog> {
                   if (row < 0) return _dayHeader(widget.undoneTodos[-row - 1]);
                   final todo = widget.undoneTodos[row];
                   return CheckboxListTile(
-                    title: Text(todo.text),
+                    title: InlineMarkdown(data: todo.text),
                     value: _selected.contains(row),
                     onChanged: (value) => setState(() {
                       if (value ?? false) {

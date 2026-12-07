@@ -10,14 +10,16 @@ import 'package:url_launcher/url_launcher.dart';
 class InlineMarkdown extends StatelessWidget {
   final String data;
 
-  /// Style of the unformatted text; emphasis, code and links derive from it.
+  /// Style of the unformatted text; emphasis, code and links derive from it,
+  /// so a struck-through todo keeps its links struck through. By default,
+  /// the text style around it, such as a list tile's title.
   final TextStyle? style;
 
   const InlineMarkdown({super.key, required this.data, this.style});
 
   @override
   Widget build(BuildContext context) {
-    final base = style ?? Theme.of(context).textTheme.bodyMedium;
+    final base = style ?? DefaultTextStyle.of(context).style;
     return MarkdownBody(
       data: data,
       softLineBreak: true,
@@ -26,18 +28,21 @@ class InlineMarkdown extends StatelessWidget {
     );
   }
 
-  MarkdownStyleSheet _styleSheet(BuildContext context, TextStyle? base) {
+  MarkdownStyleSheet _styleSheet(BuildContext context, TextStyle base) {
     final colors = Theme.of(context).colorScheme;
-    final header = base?.copyWith(fontWeight: FontWeight.bold);
+    final header = base.copyWith(fontWeight: FontWeight.bold);
     return MarkdownStyleSheet.fromTheme(Theme.of(context)).copyWith(
       p: base,
       pPadding: EdgeInsets.zero,
-      a: base?.copyWith(
+      a: base.copyWith(
         color: colors.primary,
-        decoration: TextDecoration.underline,
+        decoration: TextDecoration.combine([
+          if (base.decoration != null) base.decoration!,
+          TextDecoration.underline,
+        ]),
         decorationColor: colors.primary,
       ),
-      code: base?.copyWith(
+      code: base.copyWith(
         fontFamily: 'monospace',
         fontSize: (base.fontSize ?? 14) * 0.9,
         backgroundColor: colors.surfaceContainerHigh,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:planetxt/providers/daily_file_provider.dart';
 import 'package:planetxt/utils/week_review.dart';
+import 'package:planetxt/widgets/inline_markdown.dart';
 import 'package:provider/provider.dart';
 
 /// The week at a glance: what got done, what is still open, what keeps
@@ -70,7 +71,7 @@ class _WeekReviewScreenState extends State<WeekReviewScreen> {
                     leading: Icon(c.done
                         ? Icons.check_box
                         : Icons.check_box_outline_blank),
-                    title: Text(c.text),
+                    title: InlineMarkdown(data: c.text),
                     subtitle: Text('on ${c.days} days'),
                   ),
               ],
@@ -102,7 +103,7 @@ class _WeekReviewScreenState extends State<WeekReviewScreen> {
                   ListTile(
                     dense: true,
                     contentPadding: EdgeInsets.zero,
-                    title: Text(e.displayTitle),
+                    title: InlineMarkdown(data: e.displayTitle),
                     subtitle: Text(
                         DateFormat('EEE d MMM, HH:mm').format(e.time)),
                     onTap: () => _openDay(context, e.date),
@@ -118,7 +119,7 @@ class _WeekReviewScreenState extends State<WeekReviewScreen> {
       ListTile(
         dense: true,
         contentPadding: EdgeInsets.zero,
-        title: Text(text),
+        title: InlineMarkdown(data: text),
         subtitle: Text(DateFormat('EEE d MMM').format(_parse(date))),
         onTap: () => _openDay(context, date),
       );

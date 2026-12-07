@@ -36,6 +36,25 @@ void main() {
     expect(find.text('a'), findsNWidgets(2));
   });
 
+  testWidgets('shows the markdown of a todo rendered', (tester) async {
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: RefillDialog(
+          undoneTodos: [
+            RefillTodo(
+                text: '**call** the bank',
+                sourceDate: '20261010',
+                sourceDateDisplay: 'Sat 10'),
+          ],
+          onRefill: (_, {required move}) {},
+        ),
+      ),
+    ));
+
+    expect(find.text('call the bank'), findsOneWidget);
+    expect(find.textContaining('**'), findsNothing);
+  });
+
   testWidgets('a day header selects all of its todos', (tester) async {
     await pumpDialog(tester);
 

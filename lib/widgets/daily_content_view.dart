@@ -221,8 +221,8 @@ class _TaskRow extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: Text(
-                  text,
+                child: InlineMarkdown(
+                  data: text,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         decoration: done ? TextDecoration.lineThrough : null,
                         color: done ? colors.onSurfaceVariant : null,
@@ -274,7 +274,8 @@ class _TextSection extends StatelessWidget {
                     _BulletDot(
                         color: Theme.of(context).colorScheme.primary),
                     Expanded(
-                      child: Text(line,
+                      child: InlineMarkdown(
+                          data: line,
                           style: Theme.of(context).textTheme.bodyMedium),
                     ),
                   ],

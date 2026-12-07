@@ -138,7 +138,44 @@ void main() {
     expect(description.toPlainText(), 'read the agenda first');
     expect(_styleOf(description, 'agenda')?.fontStyle, FontStyle.italic);
   });
+
+  testWidgets('renders the markdown of a todo, links struck through once done',
+      (tester) async {
+    File('${tempDir.path}/Org/dailies/$date.md').writeAsStringSync(
+        '# Todos\n- [ ] **buy** milk\n- [x] read [the doc](https://example.org)\n');
+    await pumpDay(tester);
+
+    final open = _spanOf(tester, 'buy milk');
+    expect(_styleOf(open, 'buy')?.fontWeight, FontWeight.bold);
+
+    final done = _spanOf(tester, 'read the doc');
+    final link = _styleOf(done, 'the doc')!.decoration!;
+    expect(link.contains(TextDecoration.underline), isTrue);
+    expect(link.contains(TextDecoration.lineThrough), isTrue);
+
+    // The row still toggles: markdown does not swallow the tap.
+    await tester.tap(find.text('buy milk'));
+    await tester.pump();
+    expect(toggles, [(text: '**buy** milk', done: true)]);
+  });
+
+  testWidgets('renders the markdown of the logs and the notes', (tester) async {
+    File('${tempDir.path}/Org/dailies/$date.md')
+        .writeAsStringSync('# Logs\n- ran *5 km*\n\n# Notes\nsee `todo.md`\n');
+    await pumpDay(tester);
+
+    expect(_styleOf(_spanOf(tester, 'ran 5 km'), '5 km')?.fontStyle,
+        FontStyle.italic);
+    expect(_styleOf(_spanOf(tester, 'see todo.md'), 'todo.md')?.fontFamily,
+        'monospace');
+  });
 }
+
+/// The rich text of the markdown that reads [plainText] once rendered.
+TextSpan _spanOf(WidgetTester tester, String plainText) => tester
+    .widget<Text>(find.descendant(
+        of: find.byType(InlineMarkdown), matching: find.text(plainText)))
+    .textSpan! as TextSpan;
 
 /// Style the span holding exactly [text] is drawn with, if there is one.
 TextStyle? _styleOf(InlineSpan span, String text) {

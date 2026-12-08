@@ -1,0 +1,3 @@
+- Todos, logs and notes show their Markdown rendered, with links that open in the browser
+- The interface is translated: English and French, following the device's language
+- Persian, Arabic and Hebrew text reads right to left, even mixed with English

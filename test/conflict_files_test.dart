@@ -8,6 +8,10 @@ void main() {
           isConflictCopy(
               'dailies/20261011.sync-conflict-20261011-153045-ABCDEFG.md'),
           isTrue); // Syncthing
+      expect(
+          isConflictCopy(
+              'dailies/20261011.conflict-ABCDEFG-20261011-153045.md'),
+          isTrue); // Hlekkr
       expect(isConflictCopy('notes/Plan (conflicted copy 2026-10-11 153045).md'),
           isTrue); // Nextcloud
       expect(
@@ -21,6 +25,10 @@ void main() {
     test('ignores ordinary files', () {
       expect(isConflictCopy('dailies/20261011.md'), isFalse);
       expect(isConflictCopy('notes/Conflict resolution.md'), isFalse);
+      // A dot before "conflict" is not enough: Hlekkr's marker carries a
+      // device ID, a date and a time.
+      expect(isConflictCopy('notes/Plan.conflict-notes.md'), isFalse);
+      expect(isConflictCopy('notes/Plan.conflict-ABCDEFG.md'), isFalse);
       // Only the file name counts, not the folder.
       expect(isConflictCopy('notes/conflicts/notes.md'), isFalse);
     });
@@ -31,6 +39,10 @@ void main() {
       expect(
           originalPathOf(
               'dailies/20261011.sync-conflict-20261011-153045-ABCDEFG.md'),
+          'dailies/20261011.md');
+      expect(
+          originalPathOf(
+              'dailies/20261011.conflict-ABCDEFG-20261011-153045.md'),
           'dailies/20261011.md');
       expect(
           originalPathOf('notes/Plan (conflicted copy 2026-10-11 153045).md'),
@@ -56,11 +68,16 @@ void main() {
           originalPathOf('notes/Plan (conflicted copy 2026-10-11)'
               ' (conflicted copy 2026-10-12).md'),
           'notes/Plan (conflicted copy 2026-10-11).md');
+      expect(
+          originalPathOf('notes/Plan.conflict-ABCDEFG-20261011-120000'
+              '.conflict-HIJKLMN-20261012-120000.md'),
+          'notes/Plan.conflict-ABCDEFG-20261011-120000.md');
     });
 
     test('has nothing to give for an ordinary file', () {
       expect(originalPathOf('dailies/20261011.md'), isNull);
       expect(originalPathOf('notes/Conflict resolution.md'), isNull);
+      expect(originalPathOf('notes/Plan.conflict-notes.md'), isNull);
     });
   });
 }

@@ -1,15 +1,18 @@
 /// Names given to the second version of a file changed in two places at
-/// once: Syncthing `name.sync-conflict-<date>-<time>-<device>.md`, Nextcloud
-/// and Dropbox `name (… conflicted copy …).md`, and PlaneTxt's own
-/// `name (conflict <date> <time>).md`.
+/// once: Syncthing `name.sync-conflict-<date>-<time>-<device>.md`, Hlekkr
+/// `name.conflict-<device>-<date>-<time>.md` (the device's short ID, seven
+/// base32 characters), Nextcloud and Dropbox `name (… conflicted copy …).md`,
+/// and PlaneTxt's own `name (conflict <date> <time>).md`.
 final RegExp _conflictCopyName = RegExp(
-  r'\.sync-conflict-|conflicted copy|\(conflict \d{4}-\d{2}-\d{2}',
+  r'\.sync-conflict-|\.conflict-[a-z2-7]{7}-\d{8}-\d{6}'
+  r'|conflicted copy|\(conflict \d{4}-\d{2}-\d{2}',
   caseSensitive: false,
 );
 
 /// The marker each tool appends, to take back out of the name.
 final RegExp _conflictCopyMarker = RegExp(
   r'\.sync-conflict-\d{8}-\d{6}-[^.]*$'
+  r'|\.conflict-[a-z2-7]{7}-\d{8}-\d{6}$'
   r'|\s*\([^()]*conflicted copy[^()]*\)\s*$'
   r'|\s*\(conflict \d{4}-\d{2}-\d{2}[^()]*\)\s*$',
   caseSensitive: false,

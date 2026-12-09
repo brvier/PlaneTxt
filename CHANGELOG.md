@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.5.0] - 2026-12-09
+
+### Added
+- Conflict copies left by [Hlekkr](https://hlekkr.rvier.fr/), named `name.conflict-<device>-<date>-<time>.md`, are recognised like Syncthing's: the conflict banner shows them, and both versions can be compared and merged (sync)
+
 ## [2.4.0] - 2026-12-08
 
 ### Added

@@ -1,0 +1,1 @@
+- Conflict copies left by Hlekkr are recognised, like Syncthing's: compare both versions and keep one, or both
